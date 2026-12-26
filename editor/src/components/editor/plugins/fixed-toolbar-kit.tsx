@@ -1,19 +1,26 @@
 'use client';
 
+import { useEffect } from 'react';
 import { createPlatePlugin } from 'platejs/react';
 
-import { FixedToolbar } from '@/components/ui/fixed-toolbar';
-import { FixedToolbarButtons } from '@/components/ui/fixed-toolbar-buttons';
+const DisableContextMenu = () => {
+  useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+    };
+
+    window.addEventListener('contextmenu', handleContextMenu, true); // right-click
+    return () => window.removeEventListener('contextmenu', handleContextMenu, true);
+  }, []);
+
+  return null;
+};
 
 export const FixedToolbarKit = [
   createPlatePlugin({
     key: 'fixed-toolbar',
     render: {
-      beforeEditable: () => (
-        <FixedToolbar>
-          <FixedToolbarButtons />
-        </FixedToolbar>
-      ),
+      beforeEditable: () => <DisableContextMenu />
     },
   }),
 ];
