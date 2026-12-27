@@ -27,7 +27,7 @@ const CONTENT: Record<
   }
 > = {
   [KEYS.audio]: {
-    accept: ['audio/*'],
+    accept: ['audio/mpeg', 'audio/aac', 'audio/opus', 'audio/ogg', 'audio/flac', 'audio/alac', 'audio/wav'],
     content: 'Add an audio file',
     icon: <AudioLines />,
   },
@@ -37,12 +37,12 @@ const CONTENT: Record<
     icon: <FileUp />,
   },
   [KEYS.img]: {
-    accept: ['image/*'],
+    accept: ['image/png','image/jpeg', 'image/webp', 'image/gif', 'image/heif', 'image/svg+xml', 'image/heic'],
     content: 'Add an image',
     icon: <ImageIcon />,
   },
   [KEYS.video]: {
-    accept: ['video/*'],
+    accept: ['video/mp4', 'video/quicktime', 'video/x-matroska', 'video/webm', 'video/x-msvideo'],
     content: 'Add a video',
     icon: <Film />,
   },
@@ -66,6 +66,19 @@ export const PlaceholderElement = withHOC(
 
     const imageRef = React.useRef<HTMLImageElement>(null);
 
+    const [hasUploadFailureOccured, setHasUploadFailureOccured] = React.useState(false);
+    
+    React.useEffect(() => {
+      if (!hasUploadFailureOccured) return;
+
+      const timer = setTimeout(() => setHasUploadFailureOccured(false), 3000);
+      return () => clearTimeout(timer);
+    }, [hasUploadFailureOccured]);
+
+    function triggerUploadFailureUIUpdate() {
+      setHasUploadFailureOccured(true);
+    }
+
     const { openFilePicker } = useFilePicker({
       accept: currentContent.accept,
       multiple: true,
@@ -83,10 +96,20 @@ export const PlaceholderElement = withHOC(
 
     const replaceCurrentPlaceholder = React.useCallback(
       (file: File) => {
+        if (
+          element.mediaType !== KEYS.file &&
+          !currentContent.accept.includes(file.type)
+        ) {
+          console.warn('Rejected file type:', file.type);
+          triggerUploadFailureUIUpdate()
+          api.placeholder.removeUploadingFile(element.id as string);
+          return;
+        }
+
         void uploadFile(file);
         api.placeholder.addUploadingFile(element.id as string, file);
       },
-      [api.placeholder, element.id, uploadFile]
+      [api.placeholder, currentContent, element.id, element.mediaType, uploadFile]
     );
 
     React.useEffect(() => {
@@ -136,22 +159,32 @@ export const PlaceholderElement = withHOC(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isReplaced]);
 
+    // HERE
     return (
       <PlateElement className="my-1" {...props}>
         {(!loading || !isImage) && (
           <div
             className={cn(
-              'flex cursor-pointer select-none items-center rounded-sm bg-muted p-3 pr-9 hover:bg-primary/10'
+              'flex cursor-pointer select-none items-center transition-colors duration-250 rounded-sm p-3 pr-9',
+               !hasUploadFailureOccured ? 'bg-muted hover:bg-primary/10' : 'bg-red-400'
             )}
             onClick={() => !loading && openFilePicker()}
             contentEditable={false}
           >
-            <div className="relative mr-3 flex text-muted-foreground/80 [&_svg]:size-6">
+            <div className={cn(
+              "relative mr-3 flex [&_svg]:size-6 transition-colors duration-250",
+              !hasUploadFailureOccured ? 'text-muted-foreground/80' : 'text-white/80'
+              )}
+            >
               {currentContent.icon}
             </div>
-            <div className="whitespace-nowrap text-muted-foreground text-sm">
+            <div className={cn(
+              "whitespace-nowrap text-white text-sm transition-colors duration-250",
+              !hasUploadFailureOccured ? 'text-muted-foreground' : 'text-white/80'
+              )}
+            >
               <div>
-                {loading ? uploadingFile?.name : currentContent.content}
+                {loading ? uploadingFile?.name : hasUploadFailureOccured ? "Unsupported file type, try again." : currentContent.content}
               </div>
 
               {loading && !isImage && (
@@ -251,3 +284,4 @@ function formatBytes(
       : (sizes[i] ?? 'Bytes')
   }`;
 }
+

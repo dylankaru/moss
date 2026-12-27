@@ -52,7 +52,7 @@ const MEDIA_CONFIG: Record<
   }
 > = {
   [KEYS.audio]: {
-    accept: ['audio/*'],
+    accept: ['audio/mpeg', 'audio/aac', 'audio/opus', 'audio/ogg', 'audio/flac', 'audio/alac', 'audio/wav'],
     icon: <AudioLinesIcon className="size-4" />,
     title: 'Insert Audio',
     tooltip: 'Audio',
@@ -64,13 +64,13 @@ const MEDIA_CONFIG: Record<
     tooltip: 'File',
   },
   [KEYS.img]: {
-    accept: ['image/*'],
+    accept: ['image/png','image/jpeg', 'image/webp', 'image/gif', 'image/heif', 'image/svg+xml', 'image/heic'],
     icon: <ImageIcon className="size-4" />,
     title: 'Insert Image',
     tooltip: 'Image',
   },
   [KEYS.video]: {
-    accept: ['video/*'],
+    accept: ['video/mp4', 'video/quicktime', 'video/x-matroska', 'video/webm', 'video/x-msvideo'],
     icon: <FilmIcon className="size-4" />,
     title: 'Insert Video',
     tooltip: 'Video',
