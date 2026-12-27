@@ -258,7 +258,7 @@ const InlineComboboxInput = ({
         <Combobox
           ref={ref}
           className={cn(
-            'absolute top-0 left-0 size-full bg-transparent outline-none',
+            'absolute top-0 left-0 h-full w-[calc(100%+2ch)] bg-transparent outline-none',
             className
           )}
           value={value}
