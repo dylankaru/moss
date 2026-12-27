@@ -1,13 +1,8 @@
 'use client';
 
-import * as React from 'react';
-
-import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 import type { TElement } from 'platejs';
 
-import { DropdownMenuItemIndicator } from '@radix-ui/react-dropdown-menu';
 import {
-  CheckIcon,
   ChevronRightIcon,
   Code2,
   Columns3Icon,
@@ -28,17 +23,16 @@ import { KEYS } from 'platejs';
 import { useEditorRef, useSelectionFragmentProp } from 'platejs/react';
 
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
   getBlockType,
   setBlockType,
 } from '@/components/editor/transforms';
-
-import { ToolbarButton, ToolbarMenuGroup } from './toolbar';
+import {
+  MorphSelect,
+  MorphSelectContent,
+  MorphSelectItem,
+  MorphSelectTrigger,
+  MorphSelectValue,
+} from '@/components/motion/select-morph';
 
 export const turnIntoItems = [
   {
@@ -139,60 +133,34 @@ export const turnIntoItems = [
   },
 ];
 
-export function TurnIntoToolbarButton(props: DropdownMenuProps) {
+export function TurnIntoToolbarButton() {
   const editor = useEditorRef();
-  const [open, setOpen] = React.useState(false);
-
   const value = useSelectionFragmentProp({
     defaultValue: KEYS.p,
     getProp: (node) => getBlockType(node as TElement),
   });
-  const selectedItem = React.useMemo(
-    () =>
-      turnIntoItems.find((item) => item.value === (value ?? KEYS.p)) ??
-      turnIntoItems[0],
-    [value]
-  );
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>
-      <DropdownMenuTrigger asChild>
-        <ToolbarButton
-          className="min-w-[158px]"
-          pressed={open}
-          tooltip="Turn into"
-          isDropdown
-        >
-          {selectedItem.label}
-        </ToolbarButton>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent
-        className="ignore-click-outside/toolbar min-w-0"
-        onCloseAutoFocus={(e) => {
-          e.preventDefault();
-          editor.tf.focus();
-        }}
-        align="start"
-      >
-        <ToolbarMenuGroup
-          value={value}
-          onValueChange={(type) => {
-            setBlockType(editor, type);
-          }}
-        >
-          {turnIntoItems.map(({ icon, label, value: itemValue }) => (
-            <DropdownMenuRadioItem
-              key={itemValue}
-              className="pl-2 *:first:[span]:hidden"
-              value={itemValue}
-            >
-              {icon}
-              {label}
-            </DropdownMenuRadioItem>
-          ))}
-        </ToolbarMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <MorphSelect
+      className="w-[180px]"
+      value={value ?? KEYS.p}
+      onValueChange={(type) => {
+        setBlockType(editor, type);
+        // wait, so focus goes back to the editor last
+        setTimeout(() => editor.tf.focus());
+      }}
+    >
+      <MorphSelectTrigger>
+        <MorphSelectValue />
+      </MorphSelectTrigger>
+      <MorphSelectContent>
+        {turnIntoItems.map((item) => (
+          <MorphSelectItem key={item.value} value={item.value} label={item.label}>
+            <span className="[&_svg]:size-4">{item.icon}</span>
+            {item.label}
+          </MorphSelectItem>
+        ))}
+      </MorphSelectContent>
+    </MorphSelect>
   );
 }
