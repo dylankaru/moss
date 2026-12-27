@@ -14,6 +14,7 @@ import { insertEquation, insertInlineEquation } from '@platejs/math';
 import {
   insertAudioPlaceholder,
   insertFilePlaceholder,
+  insertImagePlaceholder,
   insertMedia,
   insertVideoPlaceholder,
 } from '@platejs/media';
@@ -71,11 +72,7 @@ const insertBlockMap: Record<
   [KEYS.equation]: (editor) => insertEquation(editor, { select: true }),
   [KEYS.excalidraw]: (editor) => insertExcalidraw(editor, {}, { select: true }),
   [KEYS.file]: (editor) => insertFilePlaceholder(editor, { select: true }),
-  [KEYS.img]: (editor) =>
-    insertMedia(editor, {
-      select: true,
-      type: KEYS.img,
-    }),
+  [KEYS.img]: (editor) => insertImagePlaceholder(editor, { select: true }),
   [KEYS.mediaEmbed]: (editor) =>
     insertMedia(editor, {
       select: true,

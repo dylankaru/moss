@@ -10,9 +10,11 @@ import {
   ChevronRightIcon,
   Code2,
   Columns3Icon,
+  FileUp,
   Heading1Icon,
   Heading2Icon,
   Heading3Icon,
+  ImageUp,
   LightbulbIcon,
   ListIcon,
   ListOrdered,
@@ -25,6 +27,7 @@ import {
   SuperscriptIcon,
   Table,
   TableOfContentsIcon,
+  Upload,
 } from 'lucide-react';
 import { type TComboboxInputElement, KEYS } from 'platejs';
 import { PlateElement } from 'platejs/react';
@@ -145,6 +148,27 @@ const groups: Group[] = [
         keywords: ['note'],
         label: 'Callout',
         value: KEYS.callout,
+      },
+      {
+        description: 'Upload an audio file.',
+        icon: <Upload />,
+        keywords: ['audio', 'upload'],
+        label: 'Audio File Upload',
+        value: KEYS.audio,
+      },
+      {
+        description: 'Upload a video file.',
+        icon: <FileUp />,
+        keywords: ['video', 'upload'],
+        label: 'Video File Upload',
+        value: KEYS.video,
+      },
+      {
+        description: 'Upload a picture.',
+        icon: <ImageUp />,
+        keywords: ['picture', 'upload', 'image'],
+        label: 'Image File Upload',
+        value: KEYS.img,
       },
     ].map((item) => ({
       ...item,
