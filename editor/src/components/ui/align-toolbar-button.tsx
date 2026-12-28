@@ -63,7 +63,7 @@ export function AlignToolbarButton(props: DropdownMenuProps) {
         </ToolbarButton>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="ignore-click-outside/toolbar min-w-0" align="start">
+      <DropdownMenuContent className="rounded-xl ignore-click-outside/toolbar min-w-0" align="start">
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(value) => {
