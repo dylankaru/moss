@@ -14,6 +14,13 @@ export const LinkKit = [
       LinkRules.autolink({ variant: 'space' }),
       LinkRules.autolink({ variant: 'break' }),
     ],
+    options: {
+      transformInput: (url) => {
+        const text = url.trim();
+        if (!text || /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(text)) return text;
+        return `https://${text}`; // append web protocol only if it doesn't have any
+      },
+    },
     render: {
       node: LinkElement,
       afterEditable: () => <LinkFloatingToolbar />,
