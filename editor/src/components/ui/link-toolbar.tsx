@@ -130,6 +130,10 @@ export function LinkFloatingToolbar({
     input
   ) : (
     <div className="box-content flex items-center">
+      <LinkOpenButton />
+
+      <Separator orientation="vertical" />
+
       <button
         className={buttonVariants({ size: 'sm', variant: 'ghost' })}
         type="button"
@@ -137,10 +141,6 @@ export function LinkFloatingToolbar({
       >
         Edit link
       </button>
-
-      <Separator orientation="vertical" />
-
-      <LinkOpenButton />
 
       <Separator orientation="vertical" />
 
@@ -202,7 +202,13 @@ function LinkOpenButton() {
       aria-label="Open link in a new tab"
       target="_blank"
     >
-      <ExternalLink width={18} />
+      <span className="max-w-[200px] truncate"> 
+        {
+          attributes.href?.replace(/^([a-z][a-z0-9+.-]*:\/\/|mailto:|tel:)/i, '')
+          .replace(/^([^/?#]+)\/$/, '$1')
+        } 
+      </span>
+      <ExternalLink width={18} className="ml-1" />
     </a>
   );
 }
