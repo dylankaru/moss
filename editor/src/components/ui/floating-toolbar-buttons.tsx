@@ -32,52 +32,51 @@ export function FloatingToolbarButtons() {
           <ToolbarGroup>
             <TurnIntoToolbarButton />
 
-            <MarkToolbarButton nodeType={KEYS.bold} tooltip="Bold (⌘+B)">
+            <MarkToolbarButton nodeType={KEYS.bold} tooltip="Bold (⌘+B)" className="mx-[2.5px] ml-[5px]">
               <BoldIcon />
             </MarkToolbarButton>
 
-            <MarkToolbarButton nodeType={KEYS.italic} tooltip="Italic (⌘+I)">
+            <MarkToolbarButton nodeType={KEYS.italic} tooltip="Italic (⌘+I)" className="mx-[2.5px]">
               <ItalicIcon />
             </MarkToolbarButton>
 
-            <MarkToolbarButton
-              nodeType={KEYS.underline}
-              tooltip="Underline (⌘+U)"
-            >
+            <MarkToolbarButton nodeType={KEYS.underline} tooltip="Underline (⌘+U)" className="mx-[2.5px]">
               <UnderlineIcon />
             </MarkToolbarButton>
 
-            <MarkToolbarButton
-              nodeType={KEYS.strikethrough}
-              tooltip="Strikethrough (⌘+⇧+M)"
-            >
+            <MarkToolbarButton nodeType={KEYS.strikethrough} tooltip="Strikethrough (⌘+⇧+M)" className="mx-[2.5px]">
               <StrikethroughIcon />
             </MarkToolbarButton>
 
-            <MarkToolbarButton nodeType={KEYS.code} tooltip="Code (⌘+E)">
+            <MarkToolbarButton nodeType={KEYS.code} tooltip="Code (⌘+E)" className="mx-[2.5px]">
               <Code2Icon />
             </MarkToolbarButton>
 
-            <InlineEquationToolbarButton />
+            <InlineEquationToolbarButton className="mx-[2.5px]"/>
 
-            <LinkToolbarButton />
+            <LinkToolbarButton className="mx-[2.5px]"/>
           </ToolbarGroup>
         </>
       )}
 
+      <Divider />
+
       <ToolbarGroup>
         <AlignToolbarButton />
-
+        <Spacer />
         <LineHeightToolbarButton /> {/* fix rendering bug where draggable is misaligned with line height */}   
 
         {/* indent buttons are annoying since u have to shift the cursor to repeat, might leave them as just
             keyboard shortcuts (tab / shift + tab) or change floating toolbar tracking behaviour */}
-        <OutdentToolbarButton /> 
-        <IndentToolbarButton /> 
+        <OutdentToolbarButton className="mx-[2.5px]"/> 
+        <IndentToolbarButton className="mx-[2.5px]"/> 
       </ToolbarGroup>
+
+      <Divider />
 
       <ToolbarGroup>
         <CommentToolbarButton />
+        <Spacer />
         <SuggestionToolbarButton />
 
         {!readOnly && <MoreToolbarButton />}
@@ -85,3 +84,9 @@ export function FloatingToolbarButtons() {
     </>
   );
 }
+
+const Spacer = () => (<div className="mx-[2.5px]" />);
+
+const Divider = ({ size = 16 }) => (
+  <div className="h-[20px] w-[1.5px] bg-black/20 mr-4 rounded-lg" aria-hidden="true" />
+);
