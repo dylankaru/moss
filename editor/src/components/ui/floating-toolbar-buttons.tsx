@@ -21,6 +21,7 @@ import { TurnIntoToolbarButton } from './turn-into-toolbar-button';
 import { AlignToolbarButton } from './align-toolbar-button';
 import { OutdentToolbarButton, IndentToolbarButton } from './indent-toolbar-button';
 import { LineHeightToolbarButton } from './line-height-toolbar-button';
+import { Separator } from './separator';
 
 export function FloatingToolbarButtons() {
   const readOnly = useEditorReadOnly();
@@ -59,7 +60,7 @@ export function FloatingToolbarButtons() {
         </>
       )}
 
-      <Divider />
+      <Separator orientation="vertical" className="mr-[20px]"/>
 
       <ToolbarGroup>
         <AlignToolbarButton />
@@ -72,7 +73,7 @@ export function FloatingToolbarButtons() {
         <IndentToolbarButton className="mx-[2.5px]"/> 
       </ToolbarGroup>
 
-      <Divider />
+      <Separator orientation="vertical" className="mr-[20px]" />
 
       <ToolbarGroup>
         <CommentToolbarButton />
@@ -86,7 +87,3 @@ export function FloatingToolbarButtons() {
 }
 
 const Spacer = () => (<div className="mx-[2.5px]" />);
-
-const Divider = ({ size = 16 }) => (
-  <div className="h-[20px] w-[1.5px] bg-black/20 mr-4 rounded-lg" aria-hidden="true" />
-);
