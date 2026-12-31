@@ -87,10 +87,10 @@ function Draggable(props: PlateElementProps) {
       },
     });
 
-  const isInColumn = path.length === 3;
   const isInTable = path.length === 4;
 
   const [previewTop, setPreviewTop] = React.useState(0);
+  const [dragButtonTop, setDragButtonTop] = React.useState(0);
 
   const resetPreview = () => {
     if (previewRef.current) {
@@ -114,8 +114,6 @@ function Draggable(props: PlateElementProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAboutToDrag]);
 
-  const [dragButtonTop, setDragButtonTop] = React.useState(0);
-
   return (
     <div
       className={cn(
@@ -132,25 +130,13 @@ function Draggable(props: PlateElementProps) {
     >
       {!isInTable && (
         <Gutter>
-          <div
-            className={cn(
-              'slate-blockToolbarWrapper',
-              'flex h-[1.5em]',
-              isInColumn && 'h-4'
-            )}
-          >
-            <div
-              className={cn(
-                'slate-blockToolbar relative w-4.5',
-                'pointer-events-auto mr-1 flex items-center',
-                isInColumn && 'mr-1.5'
-              )}
-            >
+          <div className="slate-blockToolbarWrapper flex">
+            <div className="slate-blockToolbar pointer-events-auto relative mr-1 w-4.5">
               <Button
                 ref={handleRef}
                 variant="ghost"
-                className="-left-0 absolute h-6 w-full p-0"
-                style={{ top: `${dragButtonTop + 3}px` }}
+                className="absolute left-0 h-6 w-full p-0"
+                style={{ top: `${dragButtonTop}px` }}
                 data-plate-prevent-deselect
               >
                 <DragHandle
@@ -505,10 +491,14 @@ const calculatePreviewTop = (
 };
 
 const calcDragButtonTop = (editor: PlateEditor, element: TElement): number => {
-  const child = editor.api.toDOMNode(element)!;
+  const style = window.getComputedStyle(editor.api.toDOMNode(element)!);
 
-  const currentMarginTopString = window.getComputedStyle(child).marginTop;
-  const currentMarginTop = Number(currentMarginTopString.replace('px', ''));
+  const marginTop = Number.parseFloat(style.marginTop) || 0;
+  const paddingTop = Number.parseFloat(style.paddingTop) || 0;
+  const lineHeight =
+    Number.parseFloat(style.lineHeight) ||
+    Number.parseFloat(style.fontSize) * 1.2;
 
-  return currentMarginTop;
+  // middle of the first line, minus half the 24px button
+  return marginTop + paddingTop + lineHeight / 2 - 12;
 };
