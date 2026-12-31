@@ -19,7 +19,7 @@ import {
   useFloatingLinkInsertState,
 } from '@platejs/link/react';
 import { cva } from 'class-variance-authority';
-import { ExternalLink, Link, Text, Unlink } from 'lucide-react';
+import { ExternalLink, Link, PenLine, Text, Unlink } from 'lucide-react';
 import { KEYS } from 'platejs';
 import {
   useEditorRef,
@@ -139,7 +139,7 @@ export function LinkFloatingToolbar({
         type="button"
         {...editButtonProps}
       >
-        Edit link
+        <PenLine />
       </button>
 
       <Separator orientation="vertical" />
