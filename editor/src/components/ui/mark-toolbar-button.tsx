@@ -2,9 +2,20 @@
 
 import * as React from 'react';
 
-import { useMarkToolbarButton, useMarkToolbarButtonState } from 'platejs/react';
+import type { TElement } from 'platejs';
+
+import { KEYS } from 'platejs';
+import {
+  useMarkToolbarButton,
+  useMarkToolbarButtonState,
+  useSelectionFragmentProp,
+} from 'platejs/react';
+
+import { getBlockType } from '@/components/editor/transforms';
 
 import { ToolbarButton } from './toolbar';
+
+const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 
 export function MarkToolbarButton({
   clear,
@@ -17,5 +28,19 @@ export function MarkToolbarButton({
   const state = useMarkToolbarButtonState({ clear, nodeType });
   const { props: buttonProps } = useMarkToolbarButton(state);
 
-  return <ToolbarButton {...props} {...buttonProps} />;
+  const blockType = useSelectionFragmentProp({
+    defaultValue: KEYS.p,
+    getProp: (node) => getBlockType(node as TElement),
+  });
+
+  const lockedBold =
+    nodeType === KEYS.bold && HEADINGS.includes(blockType ?? '');
+
+  return (
+    <ToolbarButton
+      {...props}
+      {...buttonProps}
+      {...(lockedBold && { pressed: true, disabled: true })}
+    />
+  );
 }
