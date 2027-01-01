@@ -13,6 +13,8 @@ import { useComposedRef } from '@udecode/cn';
 import { KEYS } from 'platejs';
 import {
   useEditorId,
+  useEditorRef,
+  useEditorSelection,
   useEventEditorValue,
   usePluginOption,
 } from 'platejs/react';
@@ -30,14 +32,14 @@ export function FloatingToolbar({
   state?: FloatingToolbarState;
 }) {
   const editorId = useEditorId();
+  const editor = useEditorRef();
   const focusedEditorId = useEventEditorValue('focus');
   const isFloatingLinkOpen = !!usePluginOption({ key: KEYS.link }, 'mode');
-  const isAIChatOpen = usePluginOption({ key: KEYS.aiChat }, 'open');
 
   const floatingToolbarState = useFloatingToolbarState({
     editorId,
     focusedEditorId,
-    hideToolbar: isFloatingLinkOpen || isAIChatOpen,
+    hideToolbar: isFloatingLinkOpen,
     ...state,
     floatingOptions: {
       middleware: [
@@ -66,7 +68,30 @@ export function FloatingToolbar({
 
   const ref = useComposedRef<HTMLDivElement>(props.ref, floatingRef);
 
-  if (hidden) return null;
+  const selection = useEditorSelection();
+  const [dismissed, setDismissed] = React.useState(false);
+
+  // a new selection brings the toolbar back
+  React.useEffect(() => {
+    setDismissed(false);
+  }, [selection]);
+
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || dismissed || !editor.api.isExpanded()) return;
+      // leave Escape alone inside menus and popups
+      if (!(e.target as HTMLElement).closest('[data-slate-editor]')) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      setDismissed(true);
+    };
+
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [editor, dismissed]);
+
+  if (hidden || dismissed) return null;
 
   return (
     <div ref={clickOutsideRef}>
