@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ai-sdk/react": "4",
     "@ariakit/react": "^0.4.45",
     "@emoji-mart/data": "1.2.1",
     "@faker-js/faker": "^10.6.0",
@@ -18,7 +17,6 @@
     "@hugeicons/core-free-icons": "^4.5.1",
     "@hugeicons/react": "^1.1.11",
     "@phosphor-icons/react": "^2.1.10",
-    "@platejs/ai": "^53.6.1",
     "@platejs/basic-nodes": "^53.0.0",
     "@platejs/basic-styles": "^53.6.3",
     "@platejs/callout": "^53.0.0",
