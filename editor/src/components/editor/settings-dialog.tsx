@@ -323,119 +323,120 @@ export function SettingsDialog() {
   );
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button
-          size="icon"
-          variant="default"
-          className={cn(
-            'group fixed right-4 bottom-4 z-50 size-10 overflow-hidden',
-            'rounded-full shadow-md hover:shadow-lg'
-          )}
-          // data-block-hide
-        >
-          <Settings className="size-4" />
-        </Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle className="text-xl">Settings</DialogTitle>
-          <DialogDescription>
-            Configure your API keys and preferences.
-          </DialogDescription>
-        </DialogHeader>
+    // <Dialog open={open} onOpenChange={setOpen}>
+    //   <DialogTrigger asChild>
+    //     <Button
+    //       size="icon"
+    //       variant="default"
+    //       className={cn(
+    //         'group fixed right-4 bottom-4 z-50 size-10 overflow-hidden',
+    //         'rounded-full shadow-md hover:shadow-lg'
+    //       )}
+    //       // data-block-hide
+    //     >
+    //       <Settings className="size-4" />
+    //     </Button>
+    //   </DialogTrigger>
+    //   <DialogContent>
+    //     <DialogHeader>
+    //       <DialogTitle className="text-xl">Settings</DialogTitle>
+    //       <DialogDescription>
+    //         Configure your API keys and preferences.
+    //       </DialogDescription>
+    //     </DialogHeader>
 
-        <form className="space-y-10" onSubmit={handleSubmit}>
-          {/* AI Settings Group */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="size-8 rounded-full bg-purple-100 p-2 dark:bg-purple-900">
-                <Wand2Icon className="size-4 text-purple-600 dark:text-purple-400" />
-              </div>
-              <h4 className="font-semibold">AI</h4>
-            </div>
+    //     <form className="space-y-10" onSubmit={handleSubmit}>
+    //       {/* AI Settings Group */}
+    //       <div className="space-y-4">
+    //         <div className="flex items-center gap-2">
+    //           <div className="size-8 rounded-full bg-purple-100 p-2 dark:bg-purple-900">
+    //             <Wand2Icon className="size-4 text-purple-600 dark:text-purple-400" />
+    //           </div>
+    //           <h4 className="font-semibold">AI</h4>
+    //         </div>
 
-            <div className="space-y-4">
-              {renderApiKeyInput('aiGatewayApiKey', 'AI Gateway API Key')}
+    //         <div className="space-y-4">
+    //           {renderApiKeyInput('aiGatewayApiKey', 'AI Gateway API Key')}
 
-              <div className="group relative">
-                <label
-                  className="-translate-y-1/2 absolute start-1 top-0 z-10 block bg-background px-2 font-medium text-foreground text-xs group-has-disabled:opacity-50"
-                  htmlFor="select-model"
-                >
-                  Model
-                </label>
-                <Popover open={openModel} onOpenChange={setOpenModel}>
-                  <PopoverTrigger id="select-model" asChild>
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="w-full justify-between"
-                      aria-expanded={openModel}
-                      role="combobox"
-                    >
-                      <code>{tempModel.label}</code>
-                      <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-full p-0">
-                    <Command>
-                      <CommandInput placeholder="Search model..." />
-                      <CommandEmpty>No model found.</CommandEmpty>
-                      <CommandList>
-                        <CommandGroup>
-                          {models.map((m) => (
-                            <CommandItem
-                              key={m.value}
-                              value={m.value}
-                              onSelect={() => {
-                                setTempModel(m);
-                                setOpenModel(false);
-                              }}
-                            >
-                              <Check
-                                className={cn(
-                                  'mr-2 size-4',
-                                  tempModel.value === m.value
-                                    ? 'opacity-100'
-                                    : 'opacity-0'
-                                )}
-                              />
-                              <code>{m.label}</code>
-                            </CommandItem>
-                          ))}
-                        </CommandGroup>
-                      </CommandList>
-                    </Command>
-                  </PopoverContent>
-                </Popover>
-              </div>
-            </div>
-          </div>
+    //           <div className="group relative">
+    //             <label
+    //               className="-translate-y-1/2 absolute start-1 top-0 z-10 block bg-background px-2 font-medium text-foreground text-xs group-has-disabled:opacity-50"
+    //               htmlFor="select-model"
+    //             >
+    //               Model
+    //             </label>
+    //             <Popover open={openModel} onOpenChange={setOpenModel}>
+    //               <PopoverTrigger id="select-model" asChild>
+    //                 <Button
+    //                   size="lg"
+    //                   variant="outline"
+    //                   className="w-full justify-between"
+    //                   aria-expanded={openModel}
+    //                   role="combobox"
+    //                 >
+    //                   <code>{tempModel.label}</code>
+    //                   <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
+    //                 </Button>
+    //               </PopoverTrigger>
+    //               <PopoverContent className="w-full p-0">
+    //                 <Command>
+    //                   <CommandInput placeholder="Search model..." />
+    //                   <CommandEmpty>No model found.</CommandEmpty>
+    //                   <CommandList>
+    //                     <CommandGroup>
+    //                       {models.map((m) => (
+    //                         <CommandItem
+    //                           key={m.value}
+    //                           value={m.value}
+    //                           onSelect={() => {
+    //                             setTempModel(m);
+    //                             setOpenModel(false);
+    //                           }}
+    //                         >
+    //                           <Check
+    //                             className={cn(
+    //                               'mr-2 size-4',
+    //                               tempModel.value === m.value
+    //                                 ? 'opacity-100'
+    //                                 : 'opacity-0'
+    //                             )}
+    //                           />
+    //                           <code>{m.label}</code>
+    //                         </CommandItem>
+    //                       ))}
+    //                     </CommandGroup>
+    //                   </CommandList>
+    //                 </Command>
+    //               </PopoverContent>
+    //             </Popover>
+    //           </div>
+    //         </div>
+    //       </div>
 
-          {/* Upload Settings Group */}
-          {/* <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="size-8 rounded-full bg-red-100 p-2 dark:bg-red-900">
-                <Upload className="size-4 text-red-600 dark:text-red-400" />
-              </div>
-              <h4 className="font-semibold">Upload</h4>
-            </div>
+    //       {/* Upload Settings Group */}
+    //       {/* <div className="space-y-4">
+    //         <div className="flex items-center gap-2">
+    //           <div className="size-8 rounded-full bg-red-100 p-2 dark:bg-red-900">
+    //             <Upload className="size-4 text-red-600 dark:text-red-400" />
+    //           </div>
+    //           <h4 className="font-semibold">Upload</h4>
+    //         </div>
 
-            <div className="space-y-4">
-              {renderApiKeyInput('uploadthing', 'Uploadthing API key')}
-            </div>
-          </div> */}
+    //         <div className="space-y-4">
+    //           {renderApiKeyInput('uploadthing', 'Uploadthing API key')}
+    //         </div>
+    //       </div> */}
 
-          <Button size="lg" className="w-full" type="submit">
-            Save changes
-          </Button>
-        </form>
+    //       <Button size="lg" className="w-full" type="submit">
+    //         Save changes
+    //       </Button>
+    //     </form>
 
-        <p className="text-muted-foreground text-sm">
-          Not stored anywhere. Used only for current session requests.
-        </p>
-      </DialogContent>
-    </Dialog>
+    //     <p className="text-muted-foreground text-sm">
+    //       Not stored anywhere. Used only for current session requests.
+    //     </p>
+    //   </DialogContent>
+    // </Dialog>
+    <></>
   );
 }
