@@ -53,6 +53,11 @@ export function FloatingToolbar({
           ],
           padding: 12,
         }),
+        // webkit jitters toolbar contents when it sits on a fractional pixel apparently
+        {
+          name: 'wholePixels',
+          fn: ({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }),
+        },
       ],
       placement: 'top',
       ...state?.floatingOptions,
