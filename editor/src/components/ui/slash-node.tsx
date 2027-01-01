@@ -40,7 +40,7 @@ import {
   InlineComboboxInput,
   InlineComboboxItem,
 } from './inline-combobox';
-import { CalendarIcon, CaretRightIcon, ColumnsIcon, ListIcon, SparkleIcon, StopCircleIcon, TableIcon } from "@phosphor-icons/react";
+import { CalendarIcon, CaretRightIcon, ColumnsIcon, ListIcon, StopCircleIcon, TableIcon } from "@phosphor-icons/react";
 
 type Group = {
   group: string;
@@ -56,19 +56,6 @@ type Group = {
 };
 
 const groups: Group[] = [
-  {
-    group: 'AI',
-    items: [
-      {
-        focusEditor: false,
-        icon: <SparkleIcon strokeWidth={2} />,
-        value: 'AI',
-        onSelect: (editor) => {
-          editor.getApi(AIChatPlugin).aiChat.show();
-        },
-      },
-    ],
-  },
   {
     group: 'Basic blocks',
     items: [
