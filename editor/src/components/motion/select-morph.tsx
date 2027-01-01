@@ -1,7 +1,7 @@
 "use client";
 // beui.dev/components/motion/select/morph
 
-import { Check, ChevronDown } from "lucide-react";
+import { CheckIcon, CaretDownIcon } from "@phosphor-icons/react";
 import {
   AnimatePresence,
   motion,
@@ -296,7 +296,7 @@ export function MorphSelectTrigger({ className, children }: MorphSelectTriggerPr
         className={cn(ROW, "invisible rounded-full border border-border")}
       >
         {children}
-        <ChevronDown className="h-4 w-4" />
+        <CaretDownIcon className="h-4 w-4" />
       </div>
 
       <AnimatePresence initial={false} mode="popLayout">
@@ -332,7 +332,7 @@ export function MorphSelectTrigger({ className, children }: MorphSelectTriggerPr
               {children}
             </motion.span>
             <motion.span layout="position" className="text-muted-foreground">
-              <ChevronDown className="h-4 w-4" />
+              <CaretDownIcon className="h-4 w-4" />
             </motion.span>
           </motion.button>
         ) : null}
@@ -413,7 +413,7 @@ export function MorphSelectContent({ className, children }: MorphSelectContentPr
                           transition={ctx.reduce || ctx.instant ? INSTANT : MORPH}
                           className="text-muted-foreground"
                         >
-                          <ChevronDown className="h-4 w-4" />
+                          <CaretDownIcon className="h-4 w-4" />
                         </motion.span>
                       </motion.button>
 
@@ -513,7 +513,7 @@ export function MorphSelectItem({
           />
         ) : null}
         <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
-        {selected ? <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" /> : null}
+        {selected ? <CheckIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" /> : null}
       </button>
     </motion.li>
   );

@@ -6,7 +6,6 @@ import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
 import { LineHeightPlugin } from '@platejs/basic-styles/react';
 import { DropdownMenuItemIndicator } from '@radix-ui/react-dropdown-menu';
-import { CheckIcon, WrapText } from 'lucide-react';
 import { useEditorRef, useSelectionFragmentProp } from 'platejs/react';
 
 import {
@@ -18,6 +17,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 import { ToolbarButton } from './toolbar';
+import { CheckIcon, ArrowUDownLeftIcon } from "@phosphor-icons/react";
 
 export function LineHeightToolbarButton(props: DropdownMenuProps) {
   const editor = useEditorRef();
@@ -35,7 +35,7 @@ export function LineHeightToolbarButton(props: DropdownMenuProps) {
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>
       <DropdownMenuTrigger asChild>
         <ToolbarButton pressed={open} tooltip="Line height" isDropdown>
-          <WrapText />
+          <ArrowUDownLeftIcon strokeWidth={2} />
         </ToolbarButton>
       </DropdownMenuTrigger>
 
@@ -57,7 +57,7 @@ export function LineHeightToolbarButton(props: DropdownMenuProps) {
             >
               <span className="pointer-events-none absolute right-2 flex size-3.5 items-center justify-center">
                 <DropdownMenuItemIndicator>
-                  <CheckIcon />
+                  <CheckIcon strokeWidth={2} />
                 </DropdownMenuItemIndicator>
               </span>
               {value}

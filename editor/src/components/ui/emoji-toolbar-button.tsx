@@ -17,19 +17,15 @@ import {
   useEmojiDropdownMenuState,
 } from '@platejs/emoji/react';
 import * as Popover from '@radix-ui/react-popover';
+
 import {
-  AppleIcon,
-  ClockIcon,
   CompassIcon,
   FlagIcon,
   LeafIcon,
   LightbulbIcon,
-  MusicIcon,
-  SearchIcon,
-  SmileIcon,
-  StarIcon,
-  XIcon,
-} from 'lucide-react';
+  MusicNoteSimpleIcon,
+  PizzaIcon
+} from '@phosphor-icons/react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -40,6 +36,7 @@ import {
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { ToolbarButton } from '@/components/ui/toolbar';
+import { ClockIcon, MagnifyingGlassIcon, SmileyIcon, StarIcon, XIcon } from "@phosphor-icons/react";
 
 export function EmojiToolbarButton({
   options,
@@ -54,7 +51,7 @@ export function EmojiToolbarButton({
     <EmojiPopover
       control={
         <ToolbarButton pressed={isOpen} tooltip="Emoji" isDropdown {...props}>
-          <SmileIcon />
+          <SmileyIcon strokeWidth={2} />
         </ToolbarButton>
       }
       isOpen={isOpen}
@@ -577,8 +574,8 @@ const emojiCategoryIcons: Record<
   },
 
   custom: {
-    outline: <StarIcon className="size-full" />,
-    solid: <StarIcon className="size-full" />,
+    outline: <StarIcon strokeWidth={2} className="size-full" />,
+    solid: <StarIcon strokeWidth={2} className="size-full" />,
   },
 
   flags: {
@@ -587,13 +584,13 @@ const emojiCategoryIcons: Record<
   },
 
   foods: {
-    outline: <AppleIcon className="size-full" />,
-    solid: <AppleIcon className="size-full" />,
+    outline: <PizzaIcon className="size-full" />,
+    solid: <PizzaIcon className="size-full" />,
   },
 
   frequent: {
-    outline: <ClockIcon className="size-full" />,
-    solid: <ClockIcon className="size-full" />,
+    outline: <ClockIcon strokeWidth={2} className="size-full" />,
+    solid: <ClockIcon strokeWidth={2} className="size-full" />,
   },
 
   nature: {
@@ -607,8 +604,8 @@ const emojiCategoryIcons: Record<
   },
 
   people: {
-    outline: <SmileIcon className="size-full" />,
-    solid: <SmileIcon className="size-full" />,
+    outline: <SmileyIcon strokeWidth={2} className="size-full" />,
+    solid: <SmileyIcon strokeWidth={2} className="size-full" />,
   },
 
   places: {
@@ -617,12 +614,12 @@ const emojiCategoryIcons: Record<
   },
 
   symbols: {
-    outline: <MusicIcon className="size-full" />,
-    solid: <MusicIcon className="size-full" />,
+    outline: <MusicNoteSimpleIcon className="size-full" />,
+    solid: <MusicNoteSimpleIcon className="size-full" />,
   },
 };
 
 const emojiSearchIcons = {
-  delete: <XIcon className="size-4 text-current" />,
-  loupe: <SearchIcon className="size-4 text-current" />,
+  delete: <XIcon strokeWidth={2} className="size-4 text-current" />,
+  loupe: <MagnifyingGlassIcon strokeWidth={2} className="size-4 text-current" />,
 };

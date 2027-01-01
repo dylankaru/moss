@@ -9,11 +9,8 @@ import { CommentPlugin } from '@platejs/comment/react';
 import { getBoundingClientRect } from '@platejs/floating';
 import { getTransientSuggestionKey } from '@platejs/suggestion';
 import { SuggestionPlugin } from '@platejs/suggestion/react';
-import {
-  MessageSquareTextIcon,
-  MessagesSquareIcon,
-  PencilLineIcon,
-} from 'lucide-react';
+
+import { ChatTextIcon, ChatsIcon, PencilLineIcon } from '@phosphor-icons/react';
 import { type AnyPluginConfig, type NodeEntry, PathApi } from 'platejs';
 import { useEditorRef, usePluginOption } from 'platejs/react';
 
@@ -222,11 +219,11 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
                 )}
 
                 {suggestionsCount === 0 && discussionsCount > 0 && (
-                  <MessageSquareTextIcon className="size-4 shrink-0" />
+                  <ChatTextIcon className="size-4 shrink-0" />
                 )}
 
                 {suggestionsCount > 0 && discussionsCount > 0 && (
-                  <MessagesSquareIcon className="size-4 shrink-0" />
+                  <ChatsIcon className="size-4 shrink-0" />
                 )}
 
                 <span className="font-semibold text-xs">{totalCount}</span>

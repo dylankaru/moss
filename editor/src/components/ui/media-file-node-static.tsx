@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { SlateElementProps } from 'platejs/static';
 
-import { FileUp } from 'lucide-react';
+import { FileArrowUpIcon } from '@phosphor-icons/react';
 import { type TFileElement, type TSuggestionData, sanitizeUrl } from 'platejs';
 import { SlateElement } from 'platejs/static';
 
@@ -42,7 +42,7 @@ export function FileElementStatic(props: SlateElementProps<TFileElement>) {
             isRemoveSuggestion && 'line-through decoration-current'
           )}
         >
-          <FileUp className="size-5" />
+          <FileArrowUpIcon className="size-5" />
           <div>{name}</div>
         </div>
       </a>

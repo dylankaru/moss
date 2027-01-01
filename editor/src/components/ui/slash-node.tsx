@@ -6,29 +6,23 @@ import type { PlateEditor, PlateElementProps } from 'platejs/react';
 
 import { AIChatPlugin } from '@platejs/ai/react';
 import {
-  CalendarIcon,
-  ChevronRightIcon,
-  Code2,
-  Columns3Icon,
-  FileUp,
-  Heading1Icon,
-  Heading2Icon,
-  Heading3Icon,
-  ImageUp,
+  CodeIcon,
+  FileArrowUpIcon,
+  TextHOneIcon,
+  TextHTwoIcon,
+  TextHThreeIcon,
+  UploadSimpleIcon,
   LightbulbIcon,
-  ListIcon,
-  ListOrdered,
-  PenToolIcon,
-  PilcrowIcon,
-  Quote,
+  ListNumbersIcon,
+  PenIcon,
+  ParagraphIcon,
+  QuotesIcon,
   RadicalIcon,
-  SparklesIcon,
-  Square,
-  SuperscriptIcon,
-  Table,
-  TableOfContentsIcon,
-  Upload,
-} from 'lucide-react';
+  TextSuperscriptIcon,
+  ListBulletsIcon,
+  UploadIcon,
+} from '@phosphor-icons/react';
+
 import { type TComboboxInputElement, KEYS } from 'platejs';
 import { PlateElement } from 'platejs/react';
 
@@ -46,6 +40,7 @@ import {
   InlineComboboxInput,
   InlineComboboxItem,
 } from './inline-combobox';
+import { CalendarIcon, CaretRightIcon, ColumnsIcon, ListIcon, SparkleIcon, StopCircleIcon, TableIcon } from "@phosphor-icons/react";
 
 type Group = {
   group: string;
@@ -66,7 +61,7 @@ const groups: Group[] = [
     items: [
       {
         focusEditor: false,
-        icon: <SparklesIcon />,
+        icon: <SparkleIcon strokeWidth={2} />,
         value: 'AI',
         onSelect: (editor) => {
           editor.getApi(AIChatPlugin).aiChat.show();
@@ -78,66 +73,66 @@ const groups: Group[] = [
     group: 'Basic blocks',
     items: [
       {
-        icon: <PilcrowIcon />,
+        icon: <ParagraphIcon />,
         keywords: ['paragraph'],
         label: 'Text',
         value: KEYS.p,
       },
       {
-        icon: <Heading1Icon />,
+        icon: <TextHOneIcon />,
         keywords: ['title', 'h1'],
         label: 'Heading 1',
         value: KEYS.h1,
       },
       {
-        icon: <Heading2Icon />,
+        icon: <TextHTwoIcon />,
         keywords: ['subtitle', 'h2'],
         label: 'Heading 2',
         value: KEYS.h2,
       },
       {
-        icon: <Heading3Icon />,
+        icon: <TextHThreeIcon />,
         keywords: ['subtitle', 'h3'],
         label: 'Heading 3',
         value: KEYS.h3,
       },
       {
-        icon: <ListIcon />,
+        icon: <ListIcon strokeWidth={2} />,
         keywords: ['unordered', 'ul', '-'],
         label: 'Bulleted list',
         value: KEYS.ul,
       },
       {
-        icon: <ListOrdered />,
+        icon: <ListNumbersIcon />,
         keywords: ['ordered', 'ol', '1'],
         label: 'Numbered list',
         value: KEYS.ol,
       },
       {
-        icon: <Square />,
+        icon: <StopCircleIcon strokeWidth={2} />,
         keywords: ['checklist', 'task', 'checkbox', '[]'],
         label: 'To-do list',
         value: KEYS.listTodo,
       },
       {
-        icon: <ChevronRightIcon />,
+        icon: <CaretRightIcon strokeWidth={2} />,
         keywords: ['collapsible', 'expandable'],
         label: 'Toggle',
         value: KEYS.toggle,
       },
       {
-        icon: <Code2 />,
+        icon: <CodeIcon />,
         keywords: ['```'],
         label: 'Code Block',
         value: KEYS.codeBlock,
       },
       {
-        icon: <Table />,
+        icon: <TableIcon strokeWidth={2} />,
         label: 'Table',
         value: KEYS.table,
       },
       {
-        icon: <Quote />,
+        icon: <QuotesIcon />,
         keywords: ['citation', 'blockquote', 'quote', '>'],
         label: 'Blockquote',
         value: KEYS.blockquote,
@@ -151,21 +146,21 @@ const groups: Group[] = [
       },
       {
         description: 'Upload an audio file.',
-        icon: <Upload />,
+        icon: <UploadIcon />,
         keywords: ['audio', 'upload'],
         label: 'Audio File Upload',
         value: KEYS.audio,
       },
       {
         description: 'Upload a video file.',
-        icon: <FileUp />,
+        icon: <FileArrowUpIcon />,
         keywords: ['video', 'upload'],
         label: 'Video File Upload',
         value: KEYS.video,
       },
       {
         description: 'Upload a picture.',
-        icon: <ImageUp />,
+        icon: <UploadSimpleIcon />,
         keywords: ['picture', 'upload', 'image'],
         label: 'Image File Upload',
         value: KEYS.img,
@@ -181,13 +176,13 @@ const groups: Group[] = [
     group: 'Advanced blocks',
     items: [
       {
-        icon: <TableOfContentsIcon />,
+        icon: <ListBulletsIcon />,
         keywords: ['toc'],
         label: 'Table of contents',
         value: KEYS.toc,
       },
       {
-        icon: <Columns3Icon />,
+        icon: <ColumnsIcon strokeWidth={2} />,
         label: '3 columns',
         value: 'action_three_columns',
       },
@@ -198,13 +193,13 @@ const groups: Group[] = [
         value: KEYS.equation,
       },
       {
-        icon: <PenToolIcon />,
+        icon: <PenIcon />,
         keywords: ['excalidraw'],
         label: 'Excalidraw',
         value: KEYS.excalidraw,
       },
       {
-        icon: <Code2 />,
+        icon: <CodeIcon />,
         keywords: [
           'code-drawing',
           'diagram',
@@ -228,14 +223,14 @@ const groups: Group[] = [
     items: [
       {
         focusEditor: true,
-        icon: <CalendarIcon />,
+        icon: <CalendarIcon strokeWidth={2} />,
         keywords: ['time'],
         label: 'Date',
         value: KEYS.date,
       },
       {
         focusEditor: true,
-        icon: <SuperscriptIcon />,
+        icon: <TextSuperscriptIcon />,
         keywords: ['citation', 'fn', 'footnote', '[^]'],
         label: 'Footnote',
         value: 'action_footnote',

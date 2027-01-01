@@ -7,7 +7,7 @@ import {
   type DropdownMenuProps,
   DropdownMenuItemIndicator,
 } from '@radix-ui/react-dropdown-menu';
-import { CheckIcon, EyeIcon, PencilLineIcon, PenIcon } from 'lucide-react';
+import { PencilLineIcon, PenNibStraightIcon } from '@phosphor-icons/react';
 import {
   useEditorReadOnly,
   useEditorRef,
@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 import { ToolbarButton } from './toolbar';
+import { CheckIcon, EyeIcon } from "@phosphor-icons/react";
 
 export function ModeToolbarButton(props: DropdownMenuProps) {
   const editor = useEditorRef();
@@ -39,7 +40,7 @@ export function ModeToolbarButton(props: DropdownMenuProps) {
 
   const item: Record<string, { icon: React.ReactNode; label: string }> = {
     editing: {
-      icon: <PenIcon />,
+      icon: <PenNibStraightIcon />,
       label: 'Editing',
     },
     suggestion: {
@@ -47,7 +48,7 @@ export function ModeToolbarButton(props: DropdownMenuProps) {
       label: 'Suggestion',
     },
     viewing: {
-      icon: <EyeIcon />,
+      icon: <EyeIcon strokeWidth={2} />,
       label: 'Viewing',
     },
   };
@@ -122,7 +123,7 @@ function Indicator() {
   return (
     <span className="pointer-events-none absolute right-2 flex size-3.5 items-center justify-center">
       <DropdownMenuItemIndicator>
-        <CheckIcon />
+        <CheckIcon strokeWidth={2} />
       </DropdownMenuItemIndicator>
     </span>
   );

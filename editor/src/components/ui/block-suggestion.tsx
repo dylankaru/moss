@@ -4,7 +4,6 @@ import * as React from 'react';
 
 import { acceptSuggestion, rejectSuggestion } from '@platejs/suggestion';
 import { SuggestionPlugin } from '@platejs/suggestion/react';
-import { CheckIcon, XIcon } from 'lucide-react';
 import { useEditorPlugin, usePluginOption } from 'platejs/react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -19,6 +18,7 @@ import {
   BLOCK_SUGGESTION_TOKEN,
   type ResolvedSuggestion,
 } from '@/lib/block-discussion-index';
+import { CheckIcon, XIcon } from "@phosphor-icons/react";
 
 export function BlockSuggestionCard({
   idx,
@@ -185,7 +185,7 @@ export function BlockSuggestionCard({
               className="size-6 p-1 text-muted-foreground"
               onClick={() => accept(suggestion)}
             >
-              <CheckIcon className="size-4" />
+              <CheckIcon strokeWidth={2} className="size-4" />
             </Button>
 
             <Button
@@ -193,7 +193,7 @@ export function BlockSuggestionCard({
               className="size-6 p-1 text-muted-foreground"
               onClick={() => reject(suggestion)}
             >
-              <XIcon className="size-4" />
+              <XIcon strokeWidth={2} className="size-4" />
             </Button>
           </div>
         )}

@@ -6,7 +6,6 @@ import type { TElement } from 'platejs';
 
 import { toUnitLess } from '@platejs/basic-styles';
 import { FontSizePlugin } from '@platejs/basic-styles/react';
-import { Minus, Plus } from 'lucide-react';
 import { KEYS } from 'platejs';
 import { useEditorPlugin, useEditorSelector } from 'platejs/react';
 
@@ -18,6 +17,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import { ToolbarButton } from './toolbar';
+import { MinusIcon, PlusIcon } from "@phosphor-icons/react";
 
 const DEFAULT_FONT_SIZE = '16';
 
@@ -93,7 +93,7 @@ export function FontSizeToolbarButton() {
   return (
     <div className="flex h-7 items-center gap-1 rounded-md bg-muted/60 p-0">
       <ToolbarButton onClick={() => handleFontSizeChange(-1)}>
-        <Minus />
+        <MinusIcon strokeWidth={2} />
       </ToolbarButton>
 
       <Popover open={isFocused} modal={false}>
@@ -146,7 +146,7 @@ export function FontSizeToolbarButton() {
       </Popover>
 
       <ToolbarButton onClick={() => handleFontSizeChange(1)}>
-        <Plus />
+        <PlusIcon strokeWidth={2} />
       </ToolbarButton>
     </div>
   );

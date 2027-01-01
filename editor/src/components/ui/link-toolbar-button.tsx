@@ -6,9 +6,8 @@ import {
   useLinkToolbarButton,
   useLinkToolbarButtonState,
 } from '@platejs/link/react';
-import { Link } from 'lucide-react';
-
 import { ToolbarButton } from './toolbar';
+import { LinkIcon } from "@phosphor-icons/react";
 
 export function LinkToolbarButton(
   props: React.ComponentProps<typeof ToolbarButton>
@@ -18,7 +17,7 @@ export function LinkToolbarButton(
 
   return (
     <ToolbarButton {...props} {...buttonProps} data-plate-focus tooltip="Link">
-      <Link />
+      <LinkIcon strokeWidth={2} />
     </ToolbarButton>
   );
 }

@@ -5,30 +5,20 @@ import * as React from 'react';
 import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
 import {
-  CalendarIcon,
-  ChevronRightIcon,
-  Code2,
-  Columns3Icon,
-  FileCodeIcon,
-  FilmIcon,
-  Heading1Icon,
-  Heading2Icon,
-  Heading3Icon,
-  ImageIcon,
-  Link2Icon,
-  ListIcon,
-  ListOrderedIcon,
-  MinusIcon,
-  PenToolIcon,
-  PilcrowIcon,
-  PlusIcon,
-  QuoteIcon,
+  CodeIcon,
+  FilmSlateIcon,
+  TextHOneIcon,
+  TextHTwoIcon,
+  TextHThreeIcon,
+  LinkSimpleHorizontalIcon,
+  ListNumbersIcon,
+  PenIcon,
+  ParagraphIcon,
+  QuotesIcon,
   RadicalIcon,
-  SquareIcon,
-  SuperscriptIcon,
-  TableIcon,
-  TableOfContentsIcon,
-} from 'lucide-react';
+  TextSuperscriptIcon,
+  ListBulletsIcon,
+} from '@phosphor-icons/react';
 import { KEYS } from 'platejs';
 import { type PlateEditor, useEditorRef } from 'platejs/react';
 
@@ -44,6 +34,7 @@ import {
 } from '@/components/editor/transforms';
 
 import { ToolbarButton, ToolbarMenuGroup } from './toolbar';
+import { CalendarIcon, CaretRightIcon, ColumnsIcon, FileCodeIcon, ImageIcon, ListIcon, MinusIcon, PlusIcon, StopCircleIcon, TableIcon } from "@phosphor-icons/react";
 
 type Group = {
   group: string;
@@ -63,42 +54,42 @@ const groups: Group[] = [
     group: 'Basic blocks',
     items: [
       {
-        icon: <PilcrowIcon />,
+        icon: <ParagraphIcon />,
         label: 'Paragraph',
         value: KEYS.p,
       },
       {
-        icon: <Heading1Icon />,
+        icon: <TextHOneIcon />,
         label: 'Heading 1',
         value: 'h1',
       },
       {
-        icon: <Heading2Icon />,
+        icon: <TextHTwoIcon />,
         label: 'Heading 2',
         value: 'h2',
       },
       {
-        icon: <Heading3Icon />,
+        icon: <TextHThreeIcon />,
         label: 'Heading 3',
         value: 'h3',
       },
       {
-        icon: <TableIcon />,
+        icon: <TableIcon strokeWidth={2} />,
         label: 'Table',
         value: KEYS.table,
       },
       {
-        icon: <FileCodeIcon />,
+        icon: <FileCodeIcon strokeWidth={2} />,
         label: 'Code',
         value: KEYS.codeBlock,
       },
       {
-        icon: <QuoteIcon />,
+        icon: <QuotesIcon />,
         label: 'Quote',
         value: KEYS.blockquote,
       },
       {
-        icon: <MinusIcon />,
+        icon: <MinusIcon strokeWidth={2} />,
         label: 'Divider',
         value: KEYS.hr,
       },
@@ -113,22 +104,22 @@ const groups: Group[] = [
     group: 'Lists',
     items: [
       {
-        icon: <ListIcon />,
+        icon: <ListIcon strokeWidth={2} />,
         label: 'Bulleted list',
         value: KEYS.ul,
       },
       {
-        icon: <ListOrderedIcon />,
+        icon: <ListNumbersIcon />,
         label: 'Numbered list',
         value: KEYS.ol,
       },
       {
-        icon: <SquareIcon />,
+        icon: <StopCircleIcon strokeWidth={2} />,
         label: 'To-do list',
         value: KEYS.listTodo,
       },
       {
-        icon: <ChevronRightIcon />,
+        icon: <CaretRightIcon strokeWidth={2} />,
         label: 'Toggle list',
         value: KEYS.toggle,
       },
@@ -143,12 +134,12 @@ const groups: Group[] = [
     group: 'Media',
     items: [
       {
-        icon: <ImageIcon />,
+        icon: <ImageIcon strokeWidth={2} />,
         label: 'Image',
         value: KEYS.img,
       },
       {
-        icon: <FilmIcon />,
+        icon: <FilmSlateIcon />,
         label: 'Embed',
         value: KEYS.mediaEmbed,
       },
@@ -163,12 +154,12 @@ const groups: Group[] = [
     group: 'Advanced blocks',
     items: [
       {
-        icon: <TableOfContentsIcon />,
+        icon: <ListBulletsIcon />,
         label: 'Table of contents',
         value: KEYS.toc,
       },
       {
-        icon: <Columns3Icon />,
+        icon: <ColumnsIcon strokeWidth={2} />,
         label: '3 columns',
         value: 'action_three_columns',
       },
@@ -179,12 +170,12 @@ const groups: Group[] = [
         value: KEYS.equation,
       },
       {
-        icon: <PenToolIcon />,
+        icon: <PenIcon />,
         label: 'Excalidraw',
         value: KEYS.excalidraw,
       },
       {
-        icon: <Code2 />,
+        icon: <CodeIcon />,
         label: 'Code Drawing',
         value: KEYS.codeDrawing,
       },
@@ -199,19 +190,19 @@ const groups: Group[] = [
     group: 'Inline',
     items: [
       {
-        icon: <Link2Icon />,
+        icon: <LinkSimpleHorizontalIcon />,
         label: 'Link',
         value: KEYS.link,
       },
       {
         focusEditor: true,
-        icon: <CalendarIcon />,
+        icon: <CalendarIcon strokeWidth={2} />,
         label: 'Date',
         value: KEYS.date,
       },
       {
         focusEditor: true,
-        icon: <SuperscriptIcon />,
+        icon: <TextSuperscriptIcon />,
         label: 'Footnote',
         value: 'action_footnote',
       },
@@ -238,7 +229,7 @@ export function InsertToolbarButton(props: DropdownMenuProps) {
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>
       <DropdownMenuTrigger asChild>
         <ToolbarButton pressed={open} tooltip="Insert" isDropdown>
-          <PlusIcon />
+          <PlusIcon strokeWidth={2} />
         </ToolbarButton>
       </DropdownMenuTrigger>
 

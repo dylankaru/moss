@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 import { useIndentButton, useOutdentButton } from '@platejs/indent/react';
-import { IndentIcon, OutdentIcon } from 'lucide-react';
+import { TextIndentIcon, TextOutdentIcon } from '@phosphor-icons/react';
 
 import { ToolbarButton } from './toolbar';
 
@@ -14,7 +14,7 @@ export function IndentToolbarButton(
 
   return (
     <ToolbarButton {...props} {...buttonProps} tooltip="Indent">
-      <IndentIcon />
+      <TextIndentIcon />
     </ToolbarButton>
   );
 }
@@ -26,7 +26,7 @@ export function OutdentToolbarButton(
 
   return (
     <ToolbarButton {...props} {...buttonProps} tooltip="Outdent">
-      <OutdentIcon />
+      <TextOutdentIcon />
     </ToolbarButton>
   );
 }

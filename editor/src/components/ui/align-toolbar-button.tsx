@@ -7,11 +7,12 @@ import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
 import { TextAlignPlugin } from '@platejs/basic-styles/react';
 import {
-  AlignCenterIcon,
-  AlignJustifyIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-} from 'lucide-react';
+  TextAlignCenterIcon,
+  TextAlignJustifyIcon,
+  TextAlignLeftIcon,
+  TextAlignRightIcon
+} from '@phosphor-icons/react'
+
 import { useEditorPlugin, useSelectionFragmentProp } from 'platejs/react';
 
 import {
@@ -26,19 +27,19 @@ import { ToolbarButton } from './toolbar';
 
 const items = [
   {
-    icon: AlignLeftIcon,
+    icon: TextAlignLeftIcon,
     value: 'left',
   },
   {
-    icon: AlignCenterIcon,
+    icon: TextAlignCenterIcon,
     value: 'center',
   },
   {
-    icon: AlignRightIcon,
+    icon: TextAlignRightIcon,
     value: 'right',
   },
   {
-    icon: AlignJustifyIcon,
+    icon: TextAlignJustifyIcon,
     value: 'justify',
   },
 ];
@@ -53,7 +54,7 @@ export function AlignToolbarButton(props: DropdownMenuProps) {
 
   const [open, setOpen] = React.useState(false);
   const IconValue =
-    items.find((item) => item.value === value)?.icon ?? AlignLeftIcon;
+    items.find((item) => item.value === value)?.icon ?? TextAlignLeftIcon;
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>

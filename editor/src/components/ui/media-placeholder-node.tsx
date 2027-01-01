@@ -10,13 +10,14 @@ import {
   PlaceholderProvider,
   updateUploadHistory,
 } from '@platejs/media/react';
-import { AudioLines, FileUp, Film, ImageIcon, Loader2Icon } from 'lucide-react';
+import { FileArrowUpIcon, FilmStripIcon } from '@phosphor-icons/react';
 import { KEYS } from 'platejs';
 import { PlateElement, useEditorPlugin, withHOC } from 'platejs/react';
 import { useFilePicker } from 'use-file-picker';
 
 import { cn } from '@/lib/utils';
 import { useUploadFile } from '@/hooks/use-upload-file';
+import { RecordIcon, ImageIcon, SpinnerIcon } from "@phosphor-icons/react";
 
 const CONTENT: Record<
   string,
@@ -29,22 +30,22 @@ const CONTENT: Record<
   [KEYS.audio]: {
     accept: ['audio/mpeg', 'audio/aac', 'audio/opus', 'audio/ogg', 'audio/flac', 'audio/alac', 'audio/wav'],
     content: 'Add an audio file',
-    icon: <AudioLines />,
+    icon: <RecordIcon strokeWidth={2} />,
   },
   [KEYS.file]: {
     accept: ['*'],
     content: 'Add a file',
-    icon: <FileUp />,
+    icon: <FileArrowUpIcon />,
   },
   [KEYS.img]: {
     accept: ['image/png','image/jpeg', 'image/webp', 'image/gif', 'image/heif', 'image/svg+xml', 'image/heic'],
     content: 'Add an image',
-    icon: <ImageIcon />,
+    icon: <ImageIcon strokeWidth={2} />,
   },
   [KEYS.video]: {
     accept: ['video/mp4', 'video/quicktime', 'video/x-matroska', 'video/webm', 'video/x-msvideo'],
     content: 'Add a video',
-    icon: <Film />,
+    icon: <FilmStripIcon />,
   },
 };
 
@@ -192,7 +193,7 @@ export const PlaceholderElement = withHOC(
                   <div>{formatBytes(uploadingFile?.size ?? 0)}</div>
                   <div>–</div>
                   <div className="flex items-center">
-                    <Loader2Icon className="mr-1 size-3.5 animate-spin text-muted-foreground" />
+                    <SpinnerIcon strokeWidth={2} className="mr-1 size-3.5 animate-spin text-muted-foreground" />
                     {progress ?? 0}%
                   </div>
                 </div>
@@ -252,7 +253,7 @@ export function ImageProgress({
       />
       {progress < 100 && (
         <div className="absolute right-1 bottom-1 flex items-center space-x-2 rounded-full bg-black/50 px-1 py-0.5">
-          <Loader2Icon className="size-3.5 animate-spin text-muted-foreground" />
+          <SpinnerIcon strokeWidth={2} className="size-3.5 animate-spin text-muted-foreground" />
           <span className="font-medium text-white text-xs">
             {Math.round(progress)}%
           </span>

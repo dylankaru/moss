@@ -5,18 +5,7 @@ import * as React from 'react';
 import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
 import { TablePlugin, useTableMergeState } from '@platejs/table/react';
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Combine,
-  Grid3x3Icon,
-  Table,
-  Trash2Icon,
-  Ungroup,
-  XIcon,
-} from 'lucide-react';
+import { UniteIcon, GridNineIcon, ColumnsIcon } from '@phosphor-icons/react';
 import { KEYS } from 'platejs';
 import { useEditorPlugin, useEditorSelector } from 'platejs/react';
 
@@ -33,6 +22,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import { ToolbarButton } from './toolbar';
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, TableIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
 
 export function TableToolbarButton(props: DropdownMenuProps) {
   const tableSelected = useEditorSelector(
@@ -48,7 +38,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>
       <DropdownMenuTrigger asChild>
         <ToolbarButton pressed={open} tooltip="Table" isDropdown>
-          <Table />
+          <TableIcon strokeWidth={2} />
         </ToolbarButton>
       </DropdownMenuTrigger>
 
@@ -59,7 +49,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
         <DropdownMenuGroup>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger className="gap-2 data-[disabled]:pointer-events-none data-[disabled]:opacity-50">
-              <Grid3x3Icon className="size-4" />
+              <GridNineIcon className="size-4" />
               <span>Table</span>
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent className="m-0 p-0">
@@ -84,7 +74,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <Combine />
+                <UniteIcon />
                 Merge cells
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -95,7 +85,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <Ungroup />
+                <ColumnsIcon />
                 Split cell
               </DropdownMenuItem>
             </DropdownMenuSubContent>
@@ -118,7 +108,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <ArrowUp />
+                <ArrowUpIcon strokeWidth={2} />
                 Insert row before
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -129,7 +119,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <ArrowDown />
+                <ArrowDownIcon strokeWidth={2} />
                 Insert row after
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -140,7 +130,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <XIcon />
+                <XIcon strokeWidth={2} />
                 Delete row
               </DropdownMenuItem>
             </DropdownMenuSubContent>
@@ -163,7 +153,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <ArrowLeft />
+                <ArrowLeftIcon strokeWidth={2} />
                 Insert column before
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -174,7 +164,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <ArrowRight />
+                <ArrowRightIcon strokeWidth={2} />
                 Insert column after
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -185,7 +175,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
                   editor.tf.focus();
                 }}
               >
-                <XIcon />
+                <XIcon strokeWidth={2} />
                 Delete column
               </DropdownMenuItem>
             </DropdownMenuSubContent>
@@ -199,7 +189,7 @@ export function TableToolbarButton(props: DropdownMenuProps) {
               editor.tf.focus();
             }}
           >
-            <Trash2Icon />
+            <TrashIcon strokeWidth={2} />
             Delete table
           </DropdownMenuItem>
         </DropdownMenuGroup>

@@ -1,12 +1,9 @@
 'use client';
 
 import {
-  BoldIcon,
-  Code2Icon,
-  ItalicIcon,
-  StrikethroughIcon,
-  UnderlineIcon,
-} from 'lucide-react';
+  CodeIcon,
+  TextStrikethroughIcon
+} from '@phosphor-icons/react';
 import { KEYS } from 'platejs';
 import { useEditorReadOnly } from 'platejs/react';
 
@@ -22,6 +19,7 @@ import { AlignToolbarButton } from './align-toolbar-button';
 import { OutdentToolbarButton, IndentToolbarButton } from './indent-toolbar-button';
 import { LineHeightToolbarButton } from './line-height-toolbar-button';
 import { Separator } from './separator';
+import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from "@phosphor-icons/react";
 
 export function FloatingToolbarButtons() {
   const readOnly = useEditorReadOnly();
@@ -34,23 +32,23 @@ export function FloatingToolbarButtons() {
             <TurnIntoToolbarButton />
 
             <MarkToolbarButton nodeType={KEYS.bold} tooltip="Bold (⌘+B)" className="mx-[2.5px] ml-[5px]">
-              <BoldIcon />
+              <TextBIcon strokeWidth={2} />
             </MarkToolbarButton>
 
             <MarkToolbarButton nodeType={KEYS.italic} tooltip="Italic (⌘+I)" className="mx-[2.5px]">
-              <ItalicIcon />
+              <TextItalicIcon strokeWidth={2} />
             </MarkToolbarButton>
 
             <MarkToolbarButton nodeType={KEYS.underline} tooltip="Underline (⌘+U)" className="mx-[2.5px]">
-              <UnderlineIcon />
+              <TextUnderlineIcon strokeWidth={2} />
             </MarkToolbarButton>
 
             <MarkToolbarButton nodeType={KEYS.strikethrough} tooltip="Strikethrough (⌘+⇧+M)" className="mx-[2.5px]">
-              <StrikethroughIcon />
+              <TextStrikethroughIcon />
             </MarkToolbarButton>
 
             <MarkToolbarButton nodeType={KEYS.code} tooltip="Code (⌘+E)" className="mx-[2.5px]">
-              <Code2Icon />
+              <CodeIcon />
             </MarkToolbarButton>
 
             <InlineEquationToolbarButton className="mx-[2.5px]"/>

@@ -12,23 +12,7 @@ import { getTransientCommentKey } from '@platejs/comment';
 import { BlockSelectionPlugin, useIsSelecting } from '@platejs/selection/react';
 import { getTransientSuggestionKey } from '@platejs/suggestion';
 import { Command as CommandPrimitive } from 'cmdk';
-import {
-  Album,
-  BadgeHelp,
-  BookOpenCheck,
-  Check,
-  CornerUpLeft,
-  FeatherIcon,
-  ListEnd,
-  ListMinus,
-  ListPlus,
-  Loader2Icon,
-  PauseIcon,
-  PenLine,
-  SmileIcon,
-  Wand,
-  X,
-} from 'lucide-react';
+
 import {
   type NodeEntry,
   type SlateEditor,
@@ -61,6 +45,7 @@ import { cn } from '@/lib/utils';
 import { commentPlugin } from '@/components/editor/plugins/comment-kit';
 
 import { AIChatEditor } from './ai-chat-editor';
+import { CheckIcon, ArrowBendUpLeftIcon, SpinnerIcon, SmileyIcon, XIcon } from "@phosphor-icons/react";
 
 export function AIMenu() {
   const { api, editor } = useEditorPlugin(AIChatPlugin);
@@ -205,7 +190,7 @@ export function AIMenu() {
 
           {isLoading ? (
             <div className="flex grow select-none items-center gap-2 p-2 text-muted-foreground text-sm">
-              <Loader2Icon className="size-4 animate-spin" />
+              <SpinnerIcon strokeWidth={2} className="size-4 animate-spin" />
               {messages.length > 1 ? 'Editing...' : 'Thinking...'}
             </div>
           ) : (
@@ -277,7 +262,7 @@ const AICommentIcon = () => (
 
 const aiChatItems = {
   accept: {
-    icon: <Check />,
+    icon: <CheckIcon strokeWidth={2} />,
     label: 'Accept',
     value: 'accept',
     onSelect: ({ aiEditor, editor }) => {
@@ -307,7 +292,7 @@ const aiChatItems = {
     },
   },
   continueWrite: {
-    icon: <PenLine />,
+    icon: <></>,
     label: 'Continue writing',
     value: 'continueWrite',
     onSelect: ({ editor, input }) => {
@@ -330,7 +315,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   discard: {
-    icon: <X />,
+    icon: <XIcon strokeWidth={2} />,
     label: 'Discard',
     shortcut: 'Escape',
     value: 'discard',
@@ -340,7 +325,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   emojify: {
-    icon: <SmileIcon />,
+    icon: <SmileyIcon strokeWidth={2} />,
     label: 'Emojify',
     value: 'emojify',
     onSelect: ({ editor, input }) => {
@@ -352,7 +337,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   explain: {
-    icon: <BadgeHelp />,
+    icon: <></>,
     label: 'Explain',
     value: 'explain',
     onSelect: ({ editor, input }) => {
@@ -366,7 +351,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   fixSpelling: {
-    icon: <Check />,
+    icon: <CheckIcon strokeWidth={2} />,
     label: 'Fix spelling & grammar',
     value: 'fixSpelling',
     onSelect: ({ editor, input }) => {
@@ -378,7 +363,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   generateMarkdownSample: {
-    icon: <BookOpenCheck />,
+    icon: <></>,
     label: 'Generate Markdown sample',
     value: 'generateMarkdownSample',
     onSelect: ({ editor, input }) => {
@@ -389,7 +374,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   generateMdxSample: {
-    icon: <BookOpenCheck />,
+    icon: <></>,
     label: 'Generate MDX sample',
     value: 'generateMdxSample',
     onSelect: ({ editor, input }) => {
@@ -400,7 +385,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   improveWriting: {
-    icon: <Wand />,
+    icon: <></>,
     label: 'Improve writing',
     value: 'improveWriting',
     onSelect: ({ editor, input }) => {
@@ -412,7 +397,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   insertBelow: {
-    icon: <ListEnd />,
+    icon: <></>,
     label: 'Insert below',
     value: 'insertBelow',
     onSelect: ({ aiEditor, editor }) => {
@@ -423,7 +408,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   makeLonger: {
-    icon: <ListPlus />,
+    icon: <></>,
     label: 'Make longer',
     value: 'makeLonger',
     onSelect: ({ editor, input }) => {
@@ -435,7 +420,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   makeShorter: {
-    icon: <ListMinus />,
+    icon: <></>,
     label: 'Make shorter',
     value: 'makeShorter',
     onSelect: ({ editor, input }) => {
@@ -447,7 +432,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   replace: {
-    icon: <Check />,
+    icon: <CheckIcon strokeWidth={2} />,
     label: 'Replace selection',
     value: 'replace',
     onSelect: ({ aiEditor, editor }) => {
@@ -455,7 +440,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   simplifyLanguage: {
-    icon: <FeatherIcon />,
+    icon: <></>,
     label: 'Simplify language',
     value: 'simplifyLanguage',
     onSelect: ({ editor, input }) => {
@@ -467,7 +452,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   summarize: {
-    icon: <Album />,
+    icon: <></>,
     label: 'Add a summary',
     value: 'summarize',
     onSelect: ({ editor, input }) => {
@@ -482,7 +467,7 @@ Start writing a new paragraph AFTER <Document> ONLY ONE SENTENCE`
     },
   },
   tryAgain: {
-    icon: <CornerUpLeft />,
+    icon: <ArrowBendUpLeftIcon strokeWidth={2} />,
     label: 'Try again',
     value: 'tryAgain',
     onSelect: ({ editor }) => {
@@ -679,7 +664,7 @@ export function AILoadingBar() {
           className="flex items-center gap-1 text-xs"
           onClick={() => api.aiChat.stop()}
         >
-          <PauseIcon className="h-4 w-4" />
+          
           Stop
           <kbd className="ml-1 rounded bg-border px-1 font-mono text-[10px] text-muted-foreground shadow-sm">
             Esc

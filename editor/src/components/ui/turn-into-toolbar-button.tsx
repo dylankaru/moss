@@ -3,22 +3,18 @@
 import type { TElement } from 'platejs';
 
 import {
-  ChevronRightIcon,
-  Code2,
-  Columns3Icon,
-  FileCodeIcon,
-  Heading1Icon,
-  Heading2Icon,
-  Heading3Icon,
-  Heading4Icon,
-  Heading5Icon,
-  Heading6Icon,
-  ListIcon,
-  ListOrderedIcon,
-  PilcrowIcon,
-  QuoteIcon,
-  SquareIcon,
-} from 'lucide-react';
+  CodeIcon,
+  TextHOneIcon,
+  TextHTwoIcon,
+  TextHThreeIcon,
+  TextHFourIcon,
+  TextHFiveIcon,
+  TextHSixIcon,
+  ListNumbersIcon,
+  ParagraphIcon,
+  QuotesIcon
+} from '@phosphor-icons/react';
+
 import { KEYS } from 'platejs';
 import { useEditorRef, useSelectionFragmentProp } from 'platejs/react';
 
@@ -33,82 +29,83 @@ import {
   MorphSelectTrigger,
   MorphSelectValue,
 } from '@/components/motion/select-morph';
+import { CaretRightIcon, ColumnsIcon, FileCodeIcon, ListIcon, StopCircleIcon } from "@phosphor-icons/react";
 
 export const turnIntoItems = [
   {
-    icon: <PilcrowIcon />,
+    icon: <ParagraphIcon />,
     keywords: ['paragraph'],
     label: 'Text',
     value: KEYS.p,
   },
   {
-    icon: <Heading1Icon />,
+    icon: <TextHOneIcon />,
     keywords: ['title', 'h1'],
     label: 'Heading 1',
     value: 'h1',
   },
   {
-    icon: <Heading2Icon />,
+    icon: <TextHTwoIcon />,
     keywords: ['subtitle', 'h2'],
     label: 'Heading 2',
     value: 'h2',
   },
   {
-    icon: <Heading3Icon />,
+    icon: <TextHThreeIcon />,
     keywords: ['subtitle', 'h3'],
     label: 'Heading 3',
     value: 'h3',
   },
   {
-    icon: <Heading4Icon />,
+    icon: <TextHFourIcon />,
     keywords: ['subtitle', 'h4'],
     label: 'Heading 4',
     value: 'h4',
   },
   {
-    icon: <Heading5Icon />,
+    icon: <TextHFiveIcon />,
     keywords: ['subtitle', 'h5'],
     label: 'Heading 5',
     value: 'h5',
   },
   {
-    icon: <Heading6Icon />,
+    icon: <TextHSixIcon />,
     keywords: ['subtitle', 'h6'],
     label: 'Heading 6',
     value: 'h6',
   },
   {
-    icon: <ListIcon />,
+    icon: <ListIcon strokeWidth={2} />,
     keywords: ['unordered', 'ul', '-'],
     label: 'Bulleted list',
     value: KEYS.ul,
   },
   {
-    icon: <ListOrderedIcon />,
+    icon: <ListNumbersIcon />,
     keywords: ['ordered', 'ol', '1'],
     label: 'Numbered list',
     value: KEYS.ol,
   },
   {
-    icon: <SquareIcon />,
+    icon: <StopCircleIcon strokeWidth={2} />,
     keywords: ['checklist', 'task', 'checkbox', '[]'],
     label: 'To-do list',
     value: KEYS.listTodo,
   },
   {
-    icon: <ChevronRightIcon />,
+    icon: <CaretRightIcon strokeWidth={2} />,
     keywords: ['collapsible', 'expandable'],
     label: 'Toggle list',
     value: KEYS.toggle,
   },
   {
-    icon: <FileCodeIcon />,
+    icon: <FileCodeIcon strokeWidth={2} />,
     keywords: ['```'],
     label: 'Code',
     value: KEYS.codeBlock,
   },
   {
-    icon: <Code2 />,
+    icon: <CodeIcon />,
     keywords: [
       'code-drawing',
       'diagram',
@@ -121,13 +118,13 @@ export const turnIntoItems = [
     value: KEYS.codeDrawing,
   },
   {
-    icon: <QuoteIcon />,
+    icon: <QuotesIcon />,
     keywords: ['citation', 'blockquote', '>'],
     label: 'Quote',
     value: KEYS.blockquote,
   },
   {
-    icon: <Columns3Icon />,
+    icon: <ColumnsIcon strokeWidth={2} />,
     label: '3 columns',
     value: 'action_three_columns',
   },

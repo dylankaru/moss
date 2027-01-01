@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import { MessageSquareTextIcon } from 'lucide-react';
+import { ChatTextIcon } from '@phosphor-icons/react';
 import { useEditorRef } from 'platejs/react';
 
 import { commentPlugin } from '@/components/editor/plugins/comment-kit';
@@ -20,7 +20,7 @@ export function CommentToolbarButton() {
       data-plate-prevent-overlay
       tooltip="Comment"
     >
-      <MessageSquareTextIcon />
+      <ChatTextIcon />
     </ToolbarButton>
   );
 }

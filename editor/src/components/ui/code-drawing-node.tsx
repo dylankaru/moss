@@ -28,8 +28,6 @@ import {
   useSelected,
 } from 'platejs/react';
 import debounce from 'lodash/debounce.js';
-import { Trash2, DownloadIcon } from 'lucide-react';
-
 import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
 import {
@@ -44,6 +42,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { TrashIcon, DownloadIcon } from "@phosphor-icons/react";
 
 function createDebouncedCodeDrawingRenderer(
   setImage: React.Dispatch<React.SetStateAction<string>>,
@@ -254,7 +253,7 @@ export function CodeDrawingElement(
               onClick={handleDownload}
               title="Export"
             >
-              <DownloadIcon className="size-4" />
+              <DownloadIcon strokeWidth={2} className="size-4" />
             </Button>
           )}
           <Button
@@ -264,7 +263,7 @@ export function CodeDrawingElement(
             onClick={removeNode}
             title="Delete"
           >
-            <Trash2 className="size-4" />
+            <TrashIcon strokeWidth={2} className="size-4" />
           </Button>
         </div>
       </PopoverContent>

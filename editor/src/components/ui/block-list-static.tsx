@@ -4,9 +4,8 @@ import type { RenderStaticNodeWrapper, TListElement } from 'platejs';
 import type { SlateRenderElementProps } from 'platejs/static';
 
 import { isOrderedList } from '@platejs/list';
-import { CheckIcon } from 'lucide-react';
-
 import { cn } from '@/lib/utils';
+import { CheckIcon } from "@phosphor-icons/react";
 
 const config: Record<
   string,
@@ -64,7 +63,7 @@ function TodoMarkerStatic(props: SlateRenderElementProps) {
         type="button"
       >
         <div className={cn('flex items-center justify-center text-current')}>
-          {checked && <CheckIcon className="size-4" />}
+          {checked && <CheckIcon strokeWidth={2} className="size-4" />}
         </div>
       </button>
     </div>

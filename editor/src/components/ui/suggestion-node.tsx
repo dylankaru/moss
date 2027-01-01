@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 import { cva } from 'class-variance-authority';
-import { CornerDownLeftIcon } from 'lucide-react';
+import { ArrowBendDownLeftIcon } from '@phosphor-icons/react';
 import type {
   AnyPluginConfig,
   TElement,
@@ -126,7 +126,7 @@ export function SuggestionLineBreakAnchor({
       )}
       contentEditable={false}
     >
-      <CornerDownLeftIcon className="relative top-px size-4" />
+      <ArrowBendDownLeftIcon className="relative top-px size-4" />
     </span>
   );
 
@@ -158,7 +158,7 @@ function SuggestionLineBreakElementAnchor({
       )}
       contentEditable={false}
     >
-      <CornerDownLeftIcon className="relative top-px size-4" />
+      <ArrowBendDownLeftIcon className="relative top-px size-4" />
     </span>
   );
 

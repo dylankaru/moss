@@ -6,7 +6,7 @@ import type { PlateElementProps } from 'platejs/react';
 
 import { useMediaState } from '@platejs/media/react';
 import { ResizableProvider } from '@platejs/resizable';
-import { FileUp } from 'lucide-react';
+import { FileArrowUpIcon } from '@phosphor-icons/react';
 import { type TFileElement, sanitizeUrl } from 'platejs';
 import { PlateElement, useReadOnly, withHOC } from 'platejs/react';
 
@@ -38,7 +38,7 @@ export const FileElement = withHOC(
           target="_blank"
         >
           <div className={cn('flex items-center gap-1 p-1')}>
-            <FileUp className="size-5" />
+            <FileArrowUpIcon className="size-5" />
             <div>{name}</div>
           </div>
 

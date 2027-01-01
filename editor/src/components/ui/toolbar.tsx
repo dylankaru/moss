@@ -5,8 +5,6 @@ import * as React from 'react';
 import * as ToolbarPrimitive from '@radix-ui/react-toolbar';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { type VariantProps, cva } from 'class-variance-authority';
-import { ChevronDown } from 'lucide-react';
-
 import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
@@ -15,6 +13,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { CaretDownIcon } from "@phosphor-icons/react";
 
 export function Toolbar({
   className,
@@ -150,10 +149,7 @@ export const ToolbarButton = withTooltip(function ToolbarButtonContent({
               {children}
             </div>
             <div>
-              <ChevronDown
-                className="size-3.5 text-muted-foreground"
-                data-icon
-              />
+              <CaretDownIcon strokeWidth={2} className="size-3.5 text-muted-foreground" data-icon />
             </div>
           </>
         ) : (
@@ -249,7 +245,7 @@ export function ToolbarSplitButtonSecondary({
       role="button"
       {...props}
     >
-      <ChevronDown className="size-3.5 text-muted-foreground" data-icon />
+      <CaretDownIcon strokeWidth={2} className="size-3.5 text-muted-foreground" data-icon />
     </span>
   );
 }

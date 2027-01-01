@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 import { formatCodeBlock, isLangSupported } from '@platejs/code-block';
-import { BracesIcon, Check, CheckIcon, CopyIcon } from 'lucide-react';
+import { BracketsCurlyIcon } from '@phosphor-icons/react';
 import { type TCodeBlockElement, type TCodeSyntaxLeaf, NodeApi } from 'platejs';
 import {
   type PlateElementProps,
@@ -28,6 +28,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 
 type CodeBlockElementProps = PlateElementProps<TCodeBlockElement> & {
   showLanguageLabel?: boolean;
@@ -164,7 +165,7 @@ export function CodeBlockElement({
               onClick={() => formatCodeBlock(editor, { element })}
               title="Format code"
             >
-              <BracesIcon className="!size-3.5 text-muted-foreground" />
+              <BracketsCurlyIcon className="!size-3.5 text-muted-foreground" />
             </Button>
           )}
 
@@ -252,11 +253,9 @@ function CodeBlockCombobox({
                     setOpen(false);
                   }}
                 >
-                  <Check
-                    className={cn(
-                      value === language.value ? 'opacity-100' : 'opacity-0'
-                    )}
-                  />
+                  <CheckIcon strokeWidth={2} className={cn(
+                                                                  value === language.value ? 'opacity-100' : 'opacity-0'
+                                                                )} />
                   {language.label}
                 </CommandItem>
               ))}
@@ -307,9 +306,9 @@ function CopyButton({
     >
       <span className="sr-only">Copy</span>
       {hasCopied ? (
-        <CheckIcon className="!size-3" />
+        <CheckIcon strokeWidth={2} className="!size-3" />
       ) : (
-        <CopyIcon className="!size-3" />
+        <CopyIcon strokeWidth={2} className="!size-3" />
       )}
     </Button>
   );

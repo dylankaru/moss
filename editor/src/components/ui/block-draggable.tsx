@@ -5,7 +5,6 @@ import * as React from 'react';
 import { DndPlugin, useDraggable, useDropLine } from '@platejs/dnd';
 import { expandListItemsWithChildren } from '@platejs/list';
 import { BlockSelectionPlugin } from '@platejs/selection/react';
-import { GripVertical } from 'lucide-react';
 import { type TElement, getPluginByType, isType, KEYS } from 'platejs';
 import {
   type PlateEditor,
@@ -25,6 +24,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { DotsSixVerticalIcon } from "@phosphor-icons/react";
 
 const UNDRAGGABLE_KEYS = [KEYS.column, KEYS.tr, KEYS.td];
 
@@ -311,7 +311,7 @@ const DragHandle = React.memo(function DragHandle({
           data-plate-prevent-deselect
           role="button"
         >
-          <GripVertical className="text-muted-foreground" />
+          <DotsSixVerticalIcon strokeWidth={2} className="text-muted-foreground" />
         </div>
       </TooltipTrigger>
       <TooltipContent>Drag to move</TooltipContent>

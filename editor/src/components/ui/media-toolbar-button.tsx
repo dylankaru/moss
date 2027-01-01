@@ -6,12 +6,9 @@ import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
 import { PlaceholderPlugin } from '@platejs/media/react';
 import {
-  AudioLinesIcon,
-  FileUpIcon,
-  FilmIcon,
-  ImageIcon,
-  LinkIcon,
-} from 'lucide-react';
+  FileArrowUpIcon,
+  FilmSlateIcon
+} from '@phosphor-icons/react';
 import { isUrl, KEYS } from 'platejs';
 import { useEditorRef } from 'platejs/react';
 import { toast } from 'sonner';
@@ -41,6 +38,7 @@ import {
   ToolbarSplitButtonPrimary,
   ToolbarSplitButtonSecondary,
 } from './toolbar';
+import { RecordIcon, ImageIcon, LinkIcon } from "@phosphor-icons/react";
 
 const MEDIA_CONFIG: Record<
   string,
@@ -53,25 +51,25 @@ const MEDIA_CONFIG: Record<
 > = {
   [KEYS.audio]: {
     accept: ['audio/mpeg', 'audio/aac', 'audio/opus', 'audio/ogg', 'audio/flac', 'audio/alac', 'audio/wav'],
-    icon: <AudioLinesIcon className="size-4" />,
+    icon: <RecordIcon strokeWidth={2} className="size-4" />,
     title: 'Insert Audio',
     tooltip: 'Audio',
   },
   [KEYS.file]: {
     accept: ['*'],
-    icon: <FileUpIcon className="size-4" />,
+    icon: <FileArrowUpIcon className="size-4" />,
     title: 'Insert File',
     tooltip: 'File',
   },
   [KEYS.img]: {
     accept: ['image/png','image/jpeg', 'image/webp', 'image/gif', 'image/heif', 'image/svg+xml', 'image/heic'],
-    icon: <ImageIcon className="size-4" />,
+    icon: <ImageIcon strokeWidth={2} className="size-4" />,
     title: 'Insert Image',
     tooltip: 'Image',
   },
   [KEYS.video]: {
     accept: ['video/mp4', 'video/quicktime', 'video/x-matroska', 'video/webm', 'video/x-msvideo'],
-    icon: <FilmIcon className="size-4" />,
+    icon: <FilmSlateIcon className="size-4" />,
     title: 'Insert Video',
     tooltip: 'Video',
   },
@@ -134,7 +132,7 @@ export function MediaToolbarButton({
                 Upload from computer
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setDialogOpen(true)}>
-                <LinkIcon />
+                <LinkIcon strokeWidth={2} />
                 Insert via URL
               </DropdownMenuItem>
             </DropdownMenuGroup>

@@ -10,7 +10,7 @@ import {
 } from "react-day-picker"
 
 import { Button, buttonVariants } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon, CaretDownIcon } from "@phosphor-icons/react";
 
 function Calendar({
   className,
@@ -147,18 +147,18 @@ function Calendar({
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === "left") {
             return (
-              <ChevronLeft className={cn("size-4", className)} {...props} />
+              <CaretLeftIcon strokeWidth={2} className={cn("size-4", className)} {...props} />
             )
           }
 
           if (orientation === "right") {
             return (
-              <ChevronRight className={cn("size-4", className)} {...props} />
+              <CaretRightIcon strokeWidth={2} className={cn("size-4", className)} {...props} />
             )
           }
 
           return (
-            <ChevronDown className={cn("size-4", className)} {...props} />
+            <CaretDownIcon strokeWidth={2} className={cn("size-4", className)} {...props} />
           )
         },
         DayButton: ({ ...props }) => (

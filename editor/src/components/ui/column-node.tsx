@@ -10,8 +10,8 @@ import { setColumns } from '@platejs/layout';
 import { ResizableProvider } from '@platejs/resizable';
 import { BlockSelectionPlugin } from '@platejs/selection/react';
 import { useComposedRef } from '@udecode/cn';
-import { type LucideProps, Trash2Icon } from 'lucide-react';
-import { GripHorizontal } from 'lucide-react';
+import { type IconProps } from '@phosphor-icons/react';
+import { DotsSixIcon } from '@phosphor-icons/react';
 import { PathApi } from 'platejs';
 import {
   PlateElement,
@@ -40,6 +40,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
+import { TrashIcon } from "@phosphor-icons/react";
 
 export const ColumnElement = withHOC(
   ResizableProvider,
@@ -106,7 +107,7 @@ const ColumnDragHandle = React.memo(function ColumnDragHandle() {
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="ghost" className="!px-1 h-5">
-            <GripHorizontal
+            <DotsSixIcon
               className="text-muted-foreground"
               onClick={(event) => {
                 event.stopPropagation();
@@ -221,7 +222,7 @@ function ColumnFloatingToolbar({ children }: React.PropsWithChildren) {
 
           <Separator orientation="vertical" className="mx-1 h-6" />
           <Button variant="ghost" className="size-8" {...buttonProps}>
-            <Trash2Icon />
+            <TrashIcon strokeWidth={2} />
           </Button>
         </div>
       </PopoverContent>
@@ -229,7 +230,7 @@ function ColumnFloatingToolbar({ children }: React.PropsWithChildren) {
   );
 }
 
-const DoubleColumnOutlined = (props: LucideProps) => (
+const DoubleColumnOutlined = (props: IconProps) => (
   <svg
     fill="none"
     height="16"
@@ -247,7 +248,7 @@ const DoubleColumnOutlined = (props: LucideProps) => (
   </svg>
 );
 
-const ThreeColumnOutlined = (props: LucideProps) => (
+const ThreeColumnOutlined = (props: IconProps) => (
   <svg
     fill="none"
     height="16"
@@ -265,7 +266,7 @@ const ThreeColumnOutlined = (props: LucideProps) => (
   </svg>
 );
 
-const RightSideDoubleColumnOutlined = (props: LucideProps) => (
+const RightSideDoubleColumnOutlined = (props: IconProps) => (
   <svg
     fill="none"
     height="16"
@@ -283,7 +284,7 @@ const RightSideDoubleColumnOutlined = (props: LucideProps) => (
   </svg>
 );
 
-const LeftSideDoubleColumnOutlined = (props: LucideProps) => (
+const LeftSideDoubleColumnOutlined = (props: IconProps) => (
   <svg
     fill="none"
     height="16"
@@ -301,7 +302,7 @@ const LeftSideDoubleColumnOutlined = (props: LucideProps) => (
   </svg>
 );
 
-const DoubleSideDoubleColumnOutlined = (props: LucideProps) => (
+const DoubleSideDoubleColumnOutlined = (props: IconProps) => (
   <svg
     fill="none"
     height="16"

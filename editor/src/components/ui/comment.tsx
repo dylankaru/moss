@@ -13,14 +13,6 @@ import {
   format,
 } from 'date-fns';
 import {
-  ArrowUpIcon,
-  CheckIcon,
-  MoreHorizontalIcon,
-  PencilIcon,
-  TrashIcon,
-  XIcon,
-} from 'lucide-react';
-import {
   type NodeEntry,
   type TCommentText,
   type Value,
@@ -53,6 +45,7 @@ import {
 } from '@/components/editor/plugins/discussion-kit';
 
 import { Editor, EditorContainer } from './editor';
+import { ArrowUpIcon, CheckIcon, DotsThreeOutlineIcon, PencilIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
 
 export type TComment = {
   id: string;
@@ -211,7 +204,7 @@ export function Comment(props: {
                 onClick={onResolveComment}
                 type="button"
               >
-                <CheckIcon className="size-4" />
+                <CheckIcon strokeWidth={2} className="size-4" />
               </Button>
             )}
 
@@ -270,7 +263,7 @@ export function Comment(props: {
                   }}
                 >
                   <div className="flex size-5 shrink-0 items-center justify-center rounded-[50%] bg-primary/40">
-                    <XIcon className="size-3 stroke-[3px] text-background" />
+                    <XIcon strokeWidth={2} className="size-3 stroke-[3px] text-background" />
                   </div>
                 </Button>
 
@@ -283,7 +276,7 @@ export function Comment(props: {
                   }}
                 >
                   <div className="flex size-5 shrink-0 items-center justify-center rounded-[50%] bg-brand">
-                    <CheckIcon className="size-3 stroke-[3px] text-background" />
+                    <CheckIcon strokeWidth={2} className="size-3 stroke-[3px] text-background" />
                   </div>
                 </Button>
               </div>
@@ -366,7 +359,7 @@ function CommentMoreDropdown(props: {
     >
       <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
         <Button variant="ghost" className={cn('h-6 p-1 text-muted-foreground')}>
-          <MoreHorizontalIcon className="size-4" />
+          <DotsThreeOutlineIcon strokeWidth={2} className="size-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -382,11 +375,11 @@ function CommentMoreDropdown(props: {
       >
         <DropdownMenuGroup>
           <DropdownMenuItem onClick={onEditComment}>
-            <PencilIcon className="size-4" />
+            <PencilIcon strokeWidth={2} className="size-4" />
             Edit comment
           </DropdownMenuItem>
           <DropdownMenuItem onClick={onDeleteComment}>
-            <TrashIcon className="size-4" />
+            <TrashIcon strokeWidth={2} className="size-4" />
             Delete comment
           </DropdownMenuItem>
         </DropdownMenuGroup>
@@ -597,7 +590,7 @@ export function CommentCreateForm({
               }}
             >
               <div className="flex size-6 items-center justify-center rounded-full">
-                <ArrowUpIcon />
+                <ArrowUpIcon strokeWidth={2} />
               </div>
             </Button>
           </EditorContainer>

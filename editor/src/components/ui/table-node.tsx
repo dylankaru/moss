@@ -31,20 +31,13 @@ import {
   useTableSelectionDom,
   useTableValue,
 } from '@platejs/table/react';
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  CombineIcon,
-  EraserIcon,
-  Grid2X2Icon,
-  GripVertical,
-  PaintBucketIcon,
-  SquareSplitHorizontalIcon,
-  Trash2Icon,
-  XIcon,
-} from 'lucide-react';
+import { 
+  GridFourIcon, 
+  UniteIcon, 
+  EraserIcon, 
+  PaintBucketIcon, 
+  SquareSplitHorizontalIcon 
+} from '@phosphor-icons/react';
 import {
   type TElement,
   type TTableCellElement,
@@ -106,6 +99,7 @@ import {
   ToolbarGroup,
   ToolbarMenuGroup,
 } from './toolbar';
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, DotsSixVerticalIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
 
 type TableResizeDirection = 'bottom' | 'left' | 'right';
 
@@ -920,7 +914,7 @@ function TableFloatingToolbarContent({
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Merge cells"
             >
-              <CombineIcon />
+              <UniteIcon />
             </ToolbarButton>
           )}
           {canSplit && onSplit && (
@@ -936,7 +930,7 @@ function TableFloatingToolbarContent({
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <ToolbarButton tooltip="Cell borders">
-                <Grid2X2Icon />
+                <GridFourIcon />
               </ToolbarButton>
             </DropdownMenuTrigger>
 
@@ -948,7 +942,7 @@ function TableFloatingToolbarContent({
           {singleCellMode && (
             <ToolbarGroup>
               <ToolbarButton tooltip="Delete table" {...buttonProps}>
-                <Trash2Icon />
+                <TrashIcon strokeWidth={2} />
               </ToolbarButton>
             </ToolbarGroup>
           )}
@@ -961,21 +955,21 @@ function TableFloatingToolbarContent({
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Insert row before"
             >
-              <ArrowUp />
+              <ArrowUpIcon strokeWidth={2} />
             </ToolbarButton>
             <ToolbarButton
               onClick={onInsertRowAfter}
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Insert row after"
             >
-              <ArrowDown />
+              <ArrowDownIcon strokeWidth={2} />
             </ToolbarButton>
             <ToolbarButton
               onClick={onDeleteRow}
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Delete row"
             >
-              <XIcon />
+              <XIcon strokeWidth={2} />
             </ToolbarButton>
           </ToolbarGroup>
         )}
@@ -987,21 +981,21 @@ function TableFloatingToolbarContent({
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Insert column before"
             >
-              <ArrowLeft />
+              <ArrowLeftIcon strokeWidth={2} />
             </ToolbarButton>
             <ToolbarButton
               onClick={onInsertColumnAfter}
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Insert column after"
             >
-              <ArrowRight />
+              <ArrowRightIcon strokeWidth={2} />
             </ToolbarButton>
             <ToolbarButton
               onClick={onDeleteColumn}
               onMouseDown={(e) => e.preventDefault()}
               tooltip="Delete column"
             >
-              <XIcon />
+              <XIcon strokeWidth={2} />
             </ToolbarButton>
           </ToolbarGroup>
         )}
@@ -1257,7 +1251,7 @@ function RowDragHandle({ dragRef }: { dragRef: React.Ref<any> }) {
         editor.tf.select(element);
       }}
     >
-      <GripVertical className="text-muted-foreground" />
+      <DotsSixVerticalIcon strokeWidth={2} className="text-muted-foreground" />
     </Button>
   );
 }

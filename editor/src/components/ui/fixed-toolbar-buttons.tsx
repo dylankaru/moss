@@ -1,19 +1,17 @@
 'use client';
 
 import * as React from 'react';
-
-import {
-  ArrowUpToLineIcon,
-  BaselineIcon,
-  BoldIcon,
-  Code2Icon,
+ 
+import { 
+  ArrowLineUpIcon,
+  TextAUnderlineIcon,
+  CodeIcon,
   HighlighterIcon,
-  ItalicIcon,
   PaintBucketIcon,
-  StrikethroughIcon,
-  UnderlineIcon,
-  WandSparklesIcon,
-} from 'lucide-react';
+  TextStrikethroughIcon,
+  MagicWandIcon
+} from '@phosphor-icons/react';
+
 import { KEYS } from 'platejs';
 import { useEditorReadOnly } from 'platejs/react';
 
@@ -46,6 +44,7 @@ import { TableToolbarButton } from './table-toolbar-button';
 import { ToggleToolbarButton } from './toggle-toolbar-button';
 import { ToolbarGroup } from './toolbar';
 import { TurnIntoToolbarButton } from './turn-into-toolbar-button';
+import { TextBIcon, TextItalicIcon, TextUnderlineIcon } from "@phosphor-icons/react";
 
 export function FixedToolbarButtons() {
   const readOnly = useEditorReadOnly();
@@ -61,13 +60,13 @@ export function FixedToolbarButtons() {
 
           <ToolbarGroup>
             <AIToolbarButton tooltip="AI commands">
-              <WandSparklesIcon />
+              <MagicWandIcon />
             </AIToolbarButton>
           </ToolbarGroup>
 
           <ToolbarGroup>
             <ExportToolbarButton>
-              <ArrowUpToLineIcon />
+              <ArrowLineUpIcon />
             </ExportToolbarButton>
 
             <ImportToolbarButton />
@@ -81,33 +80,33 @@ export function FixedToolbarButtons() {
 
           <ToolbarGroup>
             <MarkToolbarButton nodeType={KEYS.bold} tooltip="Bold (⌘+B)">
-              <BoldIcon />
+              <TextBIcon strokeWidth={2} />
             </MarkToolbarButton>
 
             <MarkToolbarButton nodeType={KEYS.italic} tooltip="Italic (⌘+I)">
-              <ItalicIcon />
+              <TextItalicIcon strokeWidth={2} />
             </MarkToolbarButton>
 
             <MarkToolbarButton
               nodeType={KEYS.underline}
               tooltip="Underline (⌘+U)"
             >
-              <UnderlineIcon />
+              <TextUnderlineIcon strokeWidth={2} />
             </MarkToolbarButton>
 
             <MarkToolbarButton
               nodeType={KEYS.strikethrough}
               tooltip="Strikethrough (⌘+⇧+M)"
             >
-              <StrikethroughIcon />
+              <TextStrikethroughIcon />
             </MarkToolbarButton>
 
             <MarkToolbarButton nodeType={KEYS.code} tooltip="Code (⌘+E)">
-              <Code2Icon />
+              <CodeIcon />
             </MarkToolbarButton>
 
             <FontColorToolbarButton nodeType={KEYS.color} tooltip="Text color">
-              <BaselineIcon />
+              <TextAUnderlineIcon />
             </FontColorToolbarButton>
 
             <FontColorToolbarButton

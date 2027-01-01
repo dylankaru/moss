@@ -9,7 +9,7 @@ import type {
 
 import { useComposedRef } from '@udecode/cn';
 import debounce from 'lodash/debounce.js';
-import { CheckIcon, EraserIcon, PlusIcon } from 'lucide-react';
+import { EraserIcon } from '@phosphor-icons/react';
 import {
   type PlateEditor,
   useEditorRef,
@@ -32,6 +32,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import { ToolbarButton, ToolbarMenuGroup } from './toolbar';
+import { CheckIcon, PlusIcon } from "@phosphor-icons/react";
 
 const MAX_CUSTOM_COLORS = 19;
 const HEX_COLOR_RE = /^#[\da-f]{6}$/i;
@@ -412,7 +413,7 @@ function ColorCustom({
             }}
           >
             <span className="sr-only">Custom</span>
-            <PlusIcon />
+            <PlusIcon strokeWidth={2} />
           </DropdownMenuItem>
         </ColorInput>
       </ColorDropdownMenuItems>

@@ -5,15 +5,6 @@
 import * as React from 'react';
 
 import { CopilotPlugin } from '@platejs/ai/react';
-import {
-  Check,
-  ChevronsUpDown,
-  ExternalLinkIcon,
-  Eye,
-  EyeOff,
-  Settings,
-  Wand2Icon,
-} from 'lucide-react';
 import { useEditorRef } from 'platejs/react';
 
 import { Button } from '@/components/ui/button';
@@ -286,7 +277,7 @@ export function SettingsDialog() {
             rel="noopener noreferrer"
             target="_blank"
           >
-            <ExternalLinkIcon className="size-4" />
+            {/* <ExternalLinkIcon className="size-4" /> */}
             <span className="sr-only">Get {label}</span>
           </a>
         </Button>
@@ -310,11 +301,11 @@ export function SettingsDialog() {
         onClick={() => toggleKeyVisibility(service)}
         type="button"
       >
-        {showKey[service] ? (
-          <EyeOff className="size-4" />
+        {/* {showKey[service] ? (
+          // <EyeOff className="size-4" />
         ) : (
-          <Eye className="size-4" />
-        )}
+          // <Eye className="size-4" />
+        )} */}
         <span className="sr-only">
           {showKey[service] ? 'Hide' : 'Show'} {label}
         </span>

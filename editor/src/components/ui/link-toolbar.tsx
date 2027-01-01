@@ -19,7 +19,7 @@ import {
   useFloatingLinkInsertState,
 } from '@platejs/link/react';
 import { cva } from 'class-variance-authority';
-import { ExternalLink, Link, PenLine, Text, Unlink } from 'lucide-react';
+import { TextAlignLeftIcon, LinkBreakIcon, PenNibIcon } from '@phosphor-icons/react';
 import { KEYS } from 'platejs';
 import {
   useEditorRef,
@@ -30,6 +30,7 @@ import {
 
 import { buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { ArrowSquareOutIcon, LinkIcon } from "@phosphor-icons/react";
 
 const popoverVariants = cva(
   'z-50 w-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-hidden'
@@ -102,7 +103,7 @@ export function LinkFloatingToolbar({
     <div className="flex w-[330px] flex-col" {...inputProps}>
       <div className="flex items-center">
         <div className="flex items-center pr-1 pl-2 text-muted-foreground">
-          <Link className="size-4" />
+          <LinkIcon strokeWidth={2} className="size-4" />
         </div>
 
         <FloatingLinkUrlInput
@@ -114,7 +115,7 @@ export function LinkFloatingToolbar({
       <Separator className="my-1" />
       <div className="flex items-center">
         <div className="flex items-center pr-1 pl-2 text-muted-foreground">
-          <Text className="size-4" />
+          <TextAlignLeftIcon className="size-4" />
         </div>
         <input
           className={inputVariants()}
@@ -139,7 +140,7 @@ export function LinkFloatingToolbar({
         type="button"
         {...editButtonProps}
       >
-        <PenLine />
+        <PenNibIcon />
       </button>
 
       <Separator orientation="vertical" />
@@ -152,7 +153,7 @@ export function LinkFloatingToolbar({
         type="button"
         {...unlinkButtonProps}
       >
-        <Unlink width={18} />
+        <LinkBreakIcon width={18} />
       </button>
     </div>
   );
@@ -208,7 +209,7 @@ function LinkOpenButton() {
           .replace(/^([^/?#]+)\/$/, '$1')
         } 
       </span>
-      <ExternalLink width={18} className="ml-1" />
+      <ArrowSquareOutIcon strokeWidth={2} width={18} className="ml-1" />
     </a>
   );
 }

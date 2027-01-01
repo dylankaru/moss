@@ -5,11 +5,9 @@ import * as React from 'react';
 import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
 import {
-  KeyboardIcon,
-  MoreHorizontalIcon,
-  SubscriptIcon,
-  SuperscriptIcon,
-} from 'lucide-react';
+  TextSuperscriptIcon,
+  TextSubscriptIcon,
+} from '@phosphor-icons/react';
 import { KEYS } from 'platejs';
 import { useEditorRef } from 'platejs/react';
 
@@ -22,6 +20,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 import { ToolbarButton } from './toolbar';
+import { KeyboardIcon, DotsThreeOutlineIcon } from "@phosphor-icons/react";
 
 export function MoreToolbarButton(props: DropdownMenuProps) {
   const editor = useEditorRef();
@@ -31,7 +30,7 @@ export function MoreToolbarButton(props: DropdownMenuProps) {
     <DropdownMenu open={open} onOpenChange={setOpen} modal={false} {...props}>
       <DropdownMenuTrigger asChild>
         <ToolbarButton pressed={open} tooltip="Insert">
-          <MoreHorizontalIcon />
+          <DotsThreeOutlineIcon strokeWidth={2} />
         </ToolbarButton>
       </DropdownMenuTrigger>
 
@@ -47,7 +46,7 @@ export function MoreToolbarButton(props: DropdownMenuProps) {
               editor.tf.focus();
             }}
           >
-            <KeyboardIcon />
+            <KeyboardIcon strokeWidth={2} />
             Keyboard input
           </DropdownMenuItem>
 
@@ -59,7 +58,7 @@ export function MoreToolbarButton(props: DropdownMenuProps) {
               editor.tf.focus();
             }}
           >
-            <SuperscriptIcon />
+            <TextSuperscriptIcon />
             Superscript
             {/* (⌘+,) */}
           </DropdownMenuItem>
@@ -71,7 +70,7 @@ export function MoreToolbarButton(props: DropdownMenuProps) {
               editor.tf.focus();
             }}
           >
-            <SubscriptIcon />
+            <TextSubscriptIcon />
             Subscript
             {/* (⌘+.) */}
           </DropdownMenuItem>

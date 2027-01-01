@@ -5,10 +5,10 @@ import * as React from 'react';
 import type { PlateElementProps } from 'platejs/react';
 
 import { useToggleButton, useToggleButtonState } from '@platejs/toggle/react';
-import { ChevronRight } from 'lucide-react';
 import { PlateElement } from 'platejs/react';
 
 import { Button } from '@/components/ui/button';
+import { CaretRightIcon } from "@phosphor-icons/react";
 
 export function ToggleElement(props: PlateElementProps) {
   const element = props.element;
@@ -24,13 +24,11 @@ export function ToggleElement(props: PlateElementProps) {
         contentEditable={false}
         {...buttonProps}
       >
-        <ChevronRight
-          className={
-            open
-              ? 'rotate-90 transition-transform duration-75'
-              : 'rotate-0 transition-transform duration-75'
-          }
-        />
+        <CaretRightIcon strokeWidth={2} className={
+                          open
+                            ? 'rotate-90 transition-transform duration-75'
+                            : 'rotate-0 transition-transform duration-75'
+                        } />
       </Button>
       {props.children}
     </PlateElement>
