@@ -17,9 +17,15 @@ const OFFSETS: Record<string, number> = {
   tmr: 1,
   tomorrow: 1,
   dat: 2,
+  dayaftertmr: 2,
+  dayaftertomorrow: 2,
+  nw: 7,
+  nextweek: 7,
+  wan: 14,
+  weekafternext: 14
 };
 
-const HINTS = ['today', 'tmr', 'fri', 'ddmmyy'];
+const HINTS = ['today', 'tmr', 'fri', 'thu', 'ddmmyy', 'dat'];
 
 function turnInputIntoDate(word: string): Date | null {
   const date = new Date();
@@ -90,7 +96,7 @@ function DateHint() {
     if (!show) return;
     const timer = setInterval(
       () => setIndex((i) => (i + 1) % HINTS.length),
-      3000
+      2500
     );
     return () => {
       clearInterval(timer);
