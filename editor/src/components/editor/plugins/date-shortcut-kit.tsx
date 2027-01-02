@@ -1,12 +1,16 @@
-import * as React from "react";
-import { createPortal } from "react-dom";
-import { useEditorRef, useEditorSelection } from "platejs/react";
+import * as React from 'react';
+import { createPortal } from 'react-dom';
 
-import { insertDate } from "@platejs/date";
-import { KEYS } from "platejs";
-import { createPlatePlugin } from "platejs/react";
+import { insertDate } from '@platejs/date';
+import { KEYS } from 'platejs';
+import {
+  type PlateEditor,
+  createPlatePlugin,
+  useEditorRef,
+  useEditorVersion,
+} from 'platejs/react';
 
-const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const OFFSETS: Record<string, number> = {
   tdy: 0,
   today: 0,
@@ -14,6 +18,8 @@ const OFFSETS: Record<string, number> = {
   tomorrow: 1,
   dat: 2,
 };
+
+const HINTS = ['today', 'tmr', 'fri', 'ddmmyy'];
 
 function turnInputIntoDate(word: string): Date | null {
   const date = new Date();
@@ -33,60 +39,90 @@ function turnInputIntoDate(word: string): Date | null {
   const match = /^(\d{2})(\d{2})(\d{2})$/.exec(key); // ddmmyy
   if (!match) return null;
 
-  const [dd, mm, yy] = match.map(Number);
+  const [, dd, mm, yy] = match.map(Number);
   const exact = new Date(2000 + yy, mm - 1, dd);
   return exact.getDate() === dd && exact.getMonth() === mm - 1 ? exact : null;
 }
 
-const HINTS = ["today", "tmr", "fri", "150127"];
-
-function DateHint() {
-  "use no memo";
-  const editor = useEditorRef();
-  useEditorSelection();
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const [index, setIndex] = React.useState(0);
-
+function textBeforeCursor(editor: PlateEditor) {
   const block = editor.api.block();
   const cursor = editor.selection?.anchor;
-  let show = false;
 
-  if (
-    block &&
-    cursor &&
-    !editor.api.isExpanded() &&
-    block[0].listStyleType === KEYS.listTodo
-  ) {
-    const start = editor.api.start(block[1])!;
-    const before = editor.api.string(editor.api.range(start, cursor)!);
-    show = /(?:^|\s)@$/.test(before);
-  }
+  if (!block || !cursor || editor.api.isExpanded()) return null;
+  if (block[0].listStyleType !== KEYS.listTodo) return null;
+
+  const start = editor.api.start(block[1])!;
+  return editor.api.string(editor.api.range(start, cursor)!);
+}
+
+function DateHint() {
+  'use no memo';
+  const editor = useEditorRef();
+  useEditorVersion();
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [index, setIndex] = React.useState(0);
+  const [dismissed, setDismissed] = React.useState(false);
+
+  const cursor = editor.selection?.anchor;
+  const atSign = /(?:^|\s)@$/.test(textBeforeCursor(editor) ?? '');
+  const show = atSign && !dismissed;
+
+  React.useEffect(() => {
+    if (!atSign) setDismissed(false);
+  }, [atSign]);
+
+  // esc hides it
+  React.useEffect(() => {
+    if (!show) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      setDismissed(true);
+    };
+
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [show]);
 
   React.useEffect(() => {
     if (!show) return;
-    setIndex(0);
     const timer = setInterval(
       () => setIndex((i) => (i + 1) % HINTS.length),
-      1200,
+      3000
     );
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      setIndex(0);
+    };
   }, [show]);
 
   React.useLayoutEffect(() => {
-    const selection = window.getSelection();
-    if (!ref.current || !selection?.rangeCount) return;
+    if (!show || !cursor || cursor.offset === 0) return;
+    let frame = 0;
 
-    const rect = selection.getRangeAt(0).getBoundingClientRect();
-    const font = window.getComputedStyle(
-      selection.anchorNode!.parentElement!,
-    ).font;
+    const place = () => {
+      const span = ref.current;
+      const at = { path: cursor.path, offset: cursor.offset - 1 };
+      const range = editor.api.toDOMRange({ anchor: at, focus: cursor });
+      const rect = range?.getBoundingClientRect();
 
-    Object.assign(ref.current.style, {
-      font,
-      top: `${rect.top}px`,
-      left: `${rect.right}px`,
-      lineHeight: `${rect.height}px`,
-    });
+      if (span && rect?.height) {
+        Object.assign(span.style, {
+          font: window.getComputedStyle(range!.startContainer.parentElement!)
+            .font,
+          top: `${rect.top}px`,
+          left: `${rect.right}px`,
+          lineHeight: `${rect.height}px`,
+          visibility: 'visible',
+        });
+      }
+      frame = requestAnimationFrame(place);
+    };
+
+    place();
+    return () => cancelAnimationFrame(frame);
   });
 
   if (!show) return null;
@@ -94,43 +130,32 @@ function DateHint() {
   return createPortal(
     <span
       ref={ref}
-      className="pointer-events-none fixed z-40 text-muted-foreground/60"
+      className="pointer-events-none invisible fixed z-40 text-muted-foreground/60"
     >
       {HINTS[index]}
     </span>,
-    document.body,
+    document.body
   );
 }
 
 const DateShortcutPlugin = createPlatePlugin({
-  key: "dateShortcut",
+  key: 'dateShortcut',
   render: { afterEditable: DateHint },
 }).overrideEditor(({ editor, tf: { insertText } }) => ({
   transforms: {
     insertText(text, options) {
-      const block = editor.api.block();
-      const cursor = editor.selection?.anchor;
-
-      if (
-        text === " " &&
-        block &&
-        cursor &&
-        !editor.api.isExpanded() &&
-        block[0].listStyleType === KEYS.listTodo
-      ) {
-        const start = editor.api.start(block[1])!;
-        const before = editor.api.string(editor.api.range(start, cursor)!);
-        const match = /(?:^|\s)@(\w+)$/.exec(before);
+      if (text === ' ') {
+        const match = /(?:^|\s)@(\w+)$/.exec(textBeforeCursor(editor) ?? '');
         const date = match && turnInputIntoDate(match[1]);
 
         if (match && date) {
           editor.tf.delete({
             distance: match[1].length + 1,
             reverse: true,
-            unit: "character",
+            unit: 'character',
           });
           insertDate(editor, {
-            date: date.toLocaleDateString("en-CA"), // Plate formats YYYY-MM-DD
+            date: date.toLocaleDateString('en-CA'), // Plate formats YYYY-MM-DD
             select: true,
           });
           return;
