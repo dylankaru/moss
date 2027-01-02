@@ -1,3 +1,7 @@
+import * as React from 'react';
+import { createPortal } from 'react-dom';
+import { useEditorRef, useEditorSelection } from 'platejs/react';
+
 import { insertDate } from '@platejs/date';
 import { KEYS } from 'platejs';
 import { createPlatePlugin } from 'platejs/react';
@@ -34,8 +38,72 @@ function turnInputIntoDate(word: string): Date | null {
   return exact.getDate() === dd && exact.getMonth() === mm - 1 ? exact : null;
 }
 
+const HINTS = ['today', 'tmr', 'fri', '150127'];
+
+function DateHint() {
+  'use no memo';
+  const editor = useEditorRef();
+  useEditorSelection(); 
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [index, setIndex] = React.useState(0);
+
+  const block = editor.api.block();
+  const cursor = editor.selection?.anchor;
+  let show = false;
+
+  if (
+    block &&
+    cursor &&
+    !editor.api.isExpanded() &&
+    block[0].listStyleType === KEYS.listTodo
+  ) {
+    const start = editor.api.start(block[1])!;
+    const before = editor.api.string(editor.api.range(start, cursor)!);
+    show = /(?:^|\s)@$/.test(before);
+  }
+
+  React.useEffect(() => {
+    if (!show) return;
+    setIndex(0);
+    const timer = setInterval(
+      () => setIndex((i) => (i + 1) % HINTS.length),
+      1200
+    );
+    return () => clearInterval(timer);
+  }, [show]);
+
+  React.useLayoutEffect(() => {
+    const selection = window.getSelection();
+    if (!ref.current || !selection?.rangeCount) return;
+
+    const rect = selection.getRangeAt(0).getBoundingClientRect();
+    const font = window.getComputedStyle(
+      selection.anchorNode!.parentElement!
+    ).font;
+
+    Object.assign(ref.current.style, {
+      font,
+      top: `${rect.top}px`,
+      left: `${rect.right}px`,
+      lineHeight: `${rect.height}px`,
+    });
+  });
+
+  if (!show) return null;
+
+  return createPortal(
+    <span
+      ref={ref}
+      className="pointer-events-none fixed z-40 text-muted-foreground/60"
+    >
+      {HINTS[index]}
+    </span>,
+    document.body
+  );
+}
+
 const DateShortcutPlugin = createPlatePlugin({
-  key: 'dateShortcut',
+  key: 'dateShortcut', render: { afterEditable: DateHint }
 }).overrideEditor(({ editor, tf: { insertText } }) => ({
   transforms: {
     insertText(text, options) {
