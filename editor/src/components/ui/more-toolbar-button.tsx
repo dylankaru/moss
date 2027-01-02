@@ -1,15 +1,12 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
+import type { DropdownMenuProps } from "@radix-ui/react-dropdown-menu";
 
-import {
-  TextSuperscriptIcon,
-  TextSubscriptIcon,
-} from '@phosphor-icons/react';
-import { KEYS } from 'platejs';
-import { useEditorRef } from 'platejs/react';
+import { TextSuperscriptIcon, TextSubscriptIcon } from "@phosphor-icons/react";
+import { KEYS } from "platejs";
+import { useEditorRef } from "platejs/react";
 
 import {
   DropdownMenu,
@@ -17,9 +14,9 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
-import { ToolbarButton } from './toolbar';
+import { ToolbarButton } from "./toolbar";
 import { KeyboardIcon, DotsThreeOutlineIcon } from "@phosphor-icons/react";
 
 export function MoreToolbarButton(props: DropdownMenuProps) {
@@ -42,7 +39,7 @@ export function MoreToolbarButton(props: DropdownMenuProps) {
           <DropdownMenuItem
             onSelect={() => {
               editor.tf.toggleMark(KEYS.kbd);
-              editor.tf.collapse({ edge: 'end' });
+              editor.tf.collapse({ edge: "end" });
               editor.tf.focus();
             }}
           >

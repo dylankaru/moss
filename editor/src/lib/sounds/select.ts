@@ -8,6 +8,12 @@ export const selectSound = defineSound({
   build: (v) => {
     v.click({ freq: 4500, q: 2.5, decay: 0.003, gain: 0.45 });
     v.strike({ freq: 1700, material: "metal", decay: 0.028, gain: 0.3 });
-    v.strike({ freq: 520, material: "wood", bend: 1.15, decay: 0.012, gain: 0.25 });
+    v.strike({
+      freq: 520,
+      material: "wood",
+      bend: 1.15,
+      decay: 0.012,
+      gain: 0.25,
+    });
   },
 });

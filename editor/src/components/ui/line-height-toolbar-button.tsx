@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
+import type { DropdownMenuProps } from "@radix-ui/react-dropdown-menu";
 
-import { LineHeightPlugin } from '@platejs/basic-styles/react';
-import { DropdownMenuItemIndicator } from '@radix-ui/react-dropdown-menu';
-import { useEditorRef, useSelectionFragmentProp } from 'platejs/react';
+import { LineHeightPlugin } from "@platejs/basic-styles/react";
+import { DropdownMenuItemIndicator } from "@radix-ui/react-dropdown-menu";
+import { useEditorRef, useSelectionFragmentProp } from "platejs/react";
 
 import {
   DropdownMenu,
@@ -14,9 +14,9 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
-import { ToolbarButton } from './toolbar';
+import { ToolbarButton } from "./toolbar";
 import { CheckIcon, ArrowUDownLeftIcon } from "@phosphor-icons/react";
 
 export function LineHeightToolbarButton(props: DropdownMenuProps) {
@@ -39,7 +39,10 @@ export function LineHeightToolbarButton(props: DropdownMenuProps) {
         </ToolbarButton>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="rounded-xl ignore-click-outside/toolbar min-w-0" align="start">
+      <DropdownMenuContent
+        className="rounded-xl ignore-click-outside/toolbar min-w-0"
+        align="start"
+      >
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(newValue) => {

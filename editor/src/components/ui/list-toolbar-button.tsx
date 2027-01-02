@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import { ListStyleType, someList, toggleList } from '@platejs/list';
+import { ListStyleType, someList, toggleList } from "@platejs/list";
 import {
   useIndentTodoToolBarButton,
   useIndentTodoToolBarButtonState,
-} from '@platejs/list/react';
-import { ListNumbersIcon, ListChecksIcon } from '@phosphor-icons/react';
-import { useEditorRef, useEditorSelector } from 'platejs/react';
+} from "@platejs/list/react";
+import { ListNumbersIcon, ListChecksIcon } from "@phosphor-icons/react";
+import { useEditorRef, useEditorSelector } from "platejs/react";
 
 import {
   DropdownMenu,
@@ -16,14 +16,14 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
 import {
   ToolbarButton,
   ToolbarSplitButton,
   ToolbarSplitButtonPrimary,
   ToolbarSplitButtonSecondary,
-} from './toolbar';
+} from "./toolbar";
 import { ListIcon } from "@phosphor-icons/react";
 
 export function BulletedListToolbarButton() {
@@ -37,7 +37,7 @@ export function BulletedListToolbarButton() {
         ListStyleType.Circle,
         ListStyleType.Square,
       ]),
-    []
+    [],
   );
 
   return (
@@ -49,7 +49,7 @@ export function BulletedListToolbarButton() {
             listStyleType: ListStyleType.Disc,
           });
         }}
-        data-state={pressed ? 'on' : 'off'}
+        data-state={pressed ? "on" : "off"}
       >
         <ListIcon strokeWidth={2} className="size-4" />
       </ToolbarSplitButtonPrimary>
@@ -117,7 +117,7 @@ export function NumberedListToolbarButton() {
         ListStyleType.LowerRoman,
         ListStyleType.UpperRoman,
       ]),
-    []
+    [],
   );
 
   return (
@@ -129,7 +129,7 @@ export function NumberedListToolbarButton() {
             listStyleType: ListStyleType.Decimal,
           })
         }
-        data-state={pressed ? 'on' : 'off'}
+        data-state={pressed ? "on" : "off"}
       >
         <ListNumbersIcon className="size-4" />
       </ToolbarSplitButtonPrimary>
@@ -194,9 +194,9 @@ export function NumberedListToolbarButton() {
 }
 
 export function TodoListToolbarButton(
-  props: React.ComponentProps<typeof ToolbarButton>
+  props: React.ComponentProps<typeof ToolbarButton>,
 ) {
-  const state = useIndentTodoToolBarButtonState({ nodeType: 'todo' });
+  const state = useIndentTodoToolBarButtonState({ nodeType: "todo" });
   const { props: buttonProps } = useIndentTodoToolBarButton(state);
 
   return (

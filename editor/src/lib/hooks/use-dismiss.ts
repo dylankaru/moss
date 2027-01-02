@@ -125,7 +125,12 @@ export function useDismiss(
     };
     const closeLayer = openLayer(layer);
     const onKey = (event: KeyboardEvent) => {
-      if (!dismissOnEscape || event.key !== "Escape" || !ownsEscape(layer, event)) return;
+      if (
+        !dismissOnEscape ||
+        event.key !== "Escape" ||
+        !ownsEscape(layer, event)
+      )
+        return;
       event.preventDefault();
       dismissRef.current("escape");
     };
@@ -138,14 +143,18 @@ export function useDismiss(
       // Outside this overlay, but inside another open one: the gesture is
       // that overlay's to answer, and swallowing its click from behind would
       // cost the user the control they actually aimed at.
-      if (behavior === "consume" && !inOtherLayer(layer, target, { traps: false })) {
+      if (
+        behavior === "consume" &&
+        !inOtherLayer(layer, target, { traps: false })
+      ) {
         consumeActivation(event);
       }
       dismissRef.current("pointer");
     };
     const onFocus = (event: FocusEvent) => {
       const target = event.target;
-      if (target instanceof Node && !inside(target)) dismissRef.current("focus");
+      if (target instanceof Node && !inside(target))
+        dismissRef.current("focus");
     };
     window.addEventListener("keydown", onKey);
     if (outsidePress) window.addEventListener("pointerdown", onPointer, true);
@@ -156,5 +165,13 @@ export function useDismiss(
       window.removeEventListener("pointerdown", onPointer, true);
       window.removeEventListener("focusin", onFocus);
     };
-  }, [open, ref, behavior, dismissOnEscape, focusOutside, outsidePress, layerRef]);
+  }, [
+    open,
+    ref,
+    behavior,
+    dismissOnEscape,
+    focusOutside,
+    outsidePress,
+    layerRef,
+  ]);
 }

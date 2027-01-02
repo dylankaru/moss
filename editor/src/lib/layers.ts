@@ -62,8 +62,13 @@ export function trapAbove(layer: Layer) {
  * Whether `target` belongs to any open layer other than `layer`. Pass
  * `traps: false` to count only dismissable overlays, not the traps under them.
  */
-export function inOtherLayer(layer: Layer, target: Node, { traps = true } = {}) {
+export function inOtherLayer(
+  layer: Layer,
+  target: Node,
+  { traps = true } = {},
+) {
   return stack.some(
-    (other) => other !== layer && (traps || !other.traps) && other.contains(target),
+    (other) =>
+      other !== layer && (traps || !other.traps) && other.contains(target),
   );
 }

@@ -1,4 +1,4 @@
-export type Theme = 'light' | 'dark' | 'system';
+export type Theme = "light" | "dark" | "system";
 
 declare global {
   interface Window {
@@ -7,12 +7,12 @@ declare global {
   }
 }
 
-const media = window.matchMedia('(prefers-color-scheme: light)');
-let current: Theme = window.initialTheme ?? 'system';
+const media = window.matchMedia("(prefers-color-scheme: light)");
+let current: Theme = window.initialTheme ?? "system";
 
 function apply() {
-  const dark = current === 'dark' || (current === 'system' && media.matches);
-  document.documentElement.classList.toggle('dark', dark);
+  const dark = current === "dark" || (current === "system" && media.matches);
+  document.documentElement.classList.toggle("dark", dark);
 }
 
 window.setTheme = (theme) => {
@@ -20,5 +20,5 @@ window.setTheme = (theme) => {
   apply();
 };
 
-media.addEventListener('change', apply);
+media.addEventListener("change", apply);
 apply();

@@ -1,8 +1,8 @@
-import './index.css'
-import { Toaster } from 'sonner';
+import "./index.css";
+import { Toaster } from "sonner";
 
-import { PlateEditor } from '@/components/editor/plate-editor';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import { PlateEditor } from "@/components/editor/plate-editor";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default function App() {
   return (

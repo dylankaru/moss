@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { upsertLink } from '@platejs/link';
-import { KEYS, type TLinkElement, type TRange } from 'platejs';
+import { upsertLink } from "@platejs/link";
+import { KEYS, type TLinkElement, type TRange } from "platejs";
 import {
   createPlatePlugin,
   useEditorRef,
   usePluginOption,
-} from 'platejs/react';
+} from "platejs/react";
 
 import {
   AlertDialog,
@@ -17,11 +17,11 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 
 // holds the paste while the user decides
 const BasePasteLinkPlugin = createPlatePlugin({
-  key: 'pasteLink',
+  key: "pasteLink",
   options: {
     pending: null as null | { url: string; currentUrl: string; at: TRange },
   },
@@ -29,8 +29,8 @@ const BasePasteLinkPlugin = createPlatePlugin({
 
 function ReplaceLinkDialog() {
   const editor = useEditorRef();
-  const pending = usePluginOption(BasePasteLinkPlugin, 'pending');
-  const close = () => editor.setOption(BasePasteLinkPlugin, 'pending', null);
+  const pending = usePluginOption(BasePasteLinkPlugin, "pending");
+  const close = () => editor.setOption(BasePasteLinkPlugin, "pending", null);
   const currentUrl = pending?.currentUrl;
 
   return (
@@ -44,7 +44,7 @@ function ReplaceLinkDialog() {
         <AlertDialogHeader>
           <AlertDialogTitle>Replace existing link?</AlertDialogTitle>
           <AlertDialogDescription className="break-all">
-            The selected text is currently hyperlinked to a page at{' '}
+            The selected text is currently hyperlinked to a page at{" "}
             <a
               className="text-blue-500"
               href={currentUrl}
@@ -52,7 +52,7 @@ function ReplaceLinkDialog() {
               rel="noreferrer"
             >
               {getDomain(currentUrl)}
-            </a>{' '}
+            </a>{" "}
             and will be changed to navigate to: <br />
             <a
               className="text-blue-500"
@@ -63,7 +63,7 @@ function ReplaceLinkDialog() {
               {pending?.url}
             </a>
             <br /> <br />
-            You can always undo this by using{' '}
+            You can always undo this by using{" "}
             <span className="rounded-md bg-zinc-400/55 px-1">⌘+Z</span>
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -88,7 +88,7 @@ const PasteLinkPlugin = BasePasteLinkPlugin.overrideEditor(
   ({ editor, setOption, tf: { insertData } }) => ({
     transforms: {
       insertData(data) {
-        const text = data.getData('text/plain').trim();
+        const text = data.getData("text/plain").trim();
         const isUrl = /^https?:\/\/\S+$/i.test(text);
 
         if (!isUrl || !editor.api.isExpanded()) {
@@ -101,7 +101,7 @@ const PasteLinkPlugin = BasePasteLinkPlugin.overrideEditor(
         });
 
         if (entry) {
-          setOption('pending', {
+          setOption("pending", {
             url: text,
             currentUrl: entry[0].url,
             at: editor.selection!,
@@ -111,16 +111,16 @@ const PasteLinkPlugin = BasePasteLinkPlugin.overrideEditor(
         }
       },
     },
-  })
+  }),
 ).extend({
   render: { afterEditable: ReplaceLinkDialog },
 });
 
 export const PasteLinkKit = [PasteLinkPlugin];
 
-function getDomain(url = '') {
+function getDomain(url = "") {
   try {
-    return new URL(url).hostname.replace(/^www\./, '') || url;
+    return new URL(url).hostname.replace(/^www\./, "") || url;
   } catch {
     return url;
   }

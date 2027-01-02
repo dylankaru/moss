@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import type { IconProps } from '@phosphor-icons/react';
+import type { IconProps } from "@phosphor-icons/react";
 
 export function BorderAllIcon(props: IconProps) {
   return (

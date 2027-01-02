@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { Alignment } from '@platejs/basic-styles';
-import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
+import type { Alignment } from "@platejs/basic-styles";
+import type { DropdownMenuProps } from "@radix-ui/react-dropdown-menu";
 
-import { TextAlignPlugin } from '@platejs/basic-styles/react';
+import { TextAlignPlugin } from "@platejs/basic-styles/react";
 import {
   TextAlignCenterIcon,
   TextAlignJustifyIcon,
   TextAlignLeftIcon,
-  TextAlignRightIcon
-} from '@phosphor-icons/react'
+  TextAlignRightIcon,
+} from "@phosphor-icons/react";
 
-import { useEditorPlugin, useSelectionFragmentProp } from 'platejs/react';
+import { useEditorPlugin, useSelectionFragmentProp } from "platejs/react";
 
 import {
   DropdownMenu,
@@ -21,26 +21,26 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
-import { ToolbarButton } from './toolbar';
+import { ToolbarButton } from "./toolbar";
 
 const items = [
   {
     icon: TextAlignLeftIcon,
-    value: 'left',
+    value: "left",
   },
   {
     icon: TextAlignCenterIcon,
-    value: 'center',
+    value: "center",
   },
   {
     icon: TextAlignRightIcon,
-    value: 'right',
+    value: "right",
   },
   {
     icon: TextAlignJustifyIcon,
-    value: 'justify',
+    value: "justify",
   },
 ];
 
@@ -48,9 +48,9 @@ export function AlignToolbarButton(props: DropdownMenuProps) {
   const { editor, tf } = useEditorPlugin(TextAlignPlugin);
   const value =
     useSelectionFragmentProp({
-      defaultValue: 'start',
+      defaultValue: "start",
       getProp: (node) => node.align,
-    }) ?? 'left';
+    }) ?? "left";
 
   const [open, setOpen] = React.useState(false);
   const IconValue =
@@ -64,7 +64,10 @@ export function AlignToolbarButton(props: DropdownMenuProps) {
         </ToolbarButton>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="rounded-xl ignore-click-outside/toolbar min-w-0" align="start">
+      <DropdownMenuContent
+        className="rounded-xl ignore-click-outside/toolbar min-w-0"
+        align="start"
+      >
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(value) => {

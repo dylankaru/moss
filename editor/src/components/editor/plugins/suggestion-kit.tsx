@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import type {
   ExtendConfig,
@@ -6,25 +6,25 @@ import type {
   TInlineSuggestionData,
   TSuggestionData,
   TSuggestionText,
-} from 'platejs';
+} from "platejs";
 
-import { KEYS, TextApi, TrailingBlockPlugin } from 'platejs';
+import { KEYS, TextApi, TrailingBlockPlugin } from "platejs";
 import {
   type BaseSuggestionConfig,
   BaseSuggestionPlugin,
-} from '@platejs/suggestion';
-import { toTPlatePlugin } from 'platejs/react';
+} from "@platejs/suggestion";
+import { toTPlatePlugin } from "platejs/react";
 
 import {
   SuggestionLeaf,
   SuggestionLineBreak,
   VoidRemoveSuggestionOverlay,
-} from '@/components/ui/suggestion-node';
+} from "@/components/ui/suggestion-node";
 import {
   discussionPlugin,
   getDiscussionBlockClickTarget,
   getDiscussionClickTarget,
-} from './discussion-kit';
+} from "./discussion-kit";
 
 export type SuggestionConfig = ExtendConfig<
   BaseSuggestionConfig,
@@ -44,12 +44,10 @@ const INLINE_SUGGESTION_TARGET_PLUGINS = [
 function getInlineSuggestionData(editor: any, element: TElement) {
   const suggestionApi = editor.getApi(BaseSuggestionPlugin).suggestion;
   const data = suggestionApi.suggestionData(element) as
-    | TSuggestionData
-    | TInlineSuggestionData
-    | undefined;
+    TSuggestionData | TInlineSuggestionData | undefined;
 
   if (data) return data;
-  if (typeof suggestionApi.dataList !== 'function') return;
+  if (typeof suggestionApi.dataList !== "function") return;
 
   for (const child of element.children) {
     if (!TextApi.isText(child)) continue;
@@ -65,10 +63,10 @@ export const suggestionPlugin = toTPlatePlugin<SuggestionConfig>(
   ({ editor }) => ({
     options: {
       activeId: null,
-      currentUserId: editor.getOption(discussionPlugin, 'currentUserId'),
+      currentUserId: editor.getOption(discussionPlugin, "currentUserId"),
       hoverId: null,
     },
-  })
+  }),
 ).configure({
   handlers: {
     // unset active suggestion when clicking outside of suggestion
@@ -84,7 +82,7 @@ export const suggestionPlugin = toTPlatePlugin<SuggestionConfig>(
           });
 
       if (!markTarget && !blockTarget) {
-        setOption('activeId', null);
+        setOption("activeId", null);
         return;
       }
 
@@ -93,18 +91,18 @@ export const suggestionPlugin = toTPlatePlugin<SuggestionConfig>(
       });
 
       setOption(
-        'activeId',
+        "activeId",
         suggestionEntry
           ? (api.suggestion?.nodeId(suggestionEntry[0]) ?? null)
-          : null
+          : null,
       );
     },
   },
   inject: {
     isElement: true,
     nodeProps: {
-      nodeKey: '',
-      styleKey: 'cssText',
+      nodeKey: "",
+      styleKey: "cssText",
       transformProps: ({ editor, element, props }) => {
         if (!element) return props;
 
@@ -114,7 +112,7 @@ export const suggestionPlugin = toTPlatePlugin<SuggestionConfig>(
 
         return {
           ...props,
-          'data-inline-suggestion': suggestionData.type,
+          "data-inline-suggestion": suggestionData.type,
         };
       },
       transformStyle: () => ({}) as CSSStyleDeclaration,

@@ -1,12 +1,12 @@
-import * as React from 'react';
-import { createPortal } from 'react-dom';
-import { useEditorRef, useEditorSelection } from 'platejs/react';
+import * as React from "react";
+import { createPortal } from "react-dom";
+import { useEditorRef, useEditorSelection } from "platejs/react";
 
-import { insertDate } from '@platejs/date';
-import { KEYS } from 'platejs';
-import { createPlatePlugin } from 'platejs/react';
+import { insertDate } from "@platejs/date";
+import { KEYS } from "platejs";
+import { createPlatePlugin } from "platejs/react";
 
-const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const OFFSETS: Record<string, number> = {
   tdy: 0,
   today: 0,
@@ -38,12 +38,12 @@ function turnInputIntoDate(word: string): Date | null {
   return exact.getDate() === dd && exact.getMonth() === mm - 1 ? exact : null;
 }
 
-const HINTS = ['today', 'tmr', 'fri', '150127'];
+const HINTS = ["today", "tmr", "fri", "150127"];
 
 function DateHint() {
-  'use no memo';
+  "use no memo";
   const editor = useEditorRef();
-  useEditorSelection(); 
+  useEditorSelection();
   const ref = React.useRef<HTMLSpanElement>(null);
   const [index, setIndex] = React.useState(0);
 
@@ -67,7 +67,7 @@ function DateHint() {
     setIndex(0);
     const timer = setInterval(
       () => setIndex((i) => (i + 1) % HINTS.length),
-      1200
+      1200,
     );
     return () => clearInterval(timer);
   }, [show]);
@@ -78,7 +78,7 @@ function DateHint() {
 
     const rect = selection.getRangeAt(0).getBoundingClientRect();
     const font = window.getComputedStyle(
-      selection.anchorNode!.parentElement!
+      selection.anchorNode!.parentElement!,
     ).font;
 
     Object.assign(ref.current.style, {
@@ -98,12 +98,13 @@ function DateHint() {
     >
       {HINTS[index]}
     </span>,
-    document.body
+    document.body,
   );
 }
 
 const DateShortcutPlugin = createPlatePlugin({
-  key: 'dateShortcut', render: { afterEditable: DateHint }
+  key: "dateShortcut",
+  render: { afterEditable: DateHint },
 }).overrideEditor(({ editor, tf: { insertText } }) => ({
   transforms: {
     insertText(text, options) {
@@ -111,7 +112,7 @@ const DateShortcutPlugin = createPlatePlugin({
       const cursor = editor.selection?.anchor;
 
       if (
-        text === ' ' &&
+        text === " " &&
         block &&
         cursor &&
         !editor.api.isExpanded() &&
@@ -126,10 +127,10 @@ const DateShortcutPlugin = createPlatePlugin({
           editor.tf.delete({
             distance: match[1].length + 1,
             reverse: true,
-            unit: 'character',
+            unit: "character",
           });
           insertDate(editor, {
-            date: date.toLocaleDateString('en-CA'), // Plate formats YYYY-MM-DD
+            date: date.toLocaleDateString("en-CA"), // Plate formats YYYY-MM-DD
             select: true,
           });
           return;

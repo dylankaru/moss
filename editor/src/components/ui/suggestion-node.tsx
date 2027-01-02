@@ -1,35 +1,35 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import { cva } from 'class-variance-authority';
-import { ArrowBendDownLeftIcon } from '@phosphor-icons/react';
+import { cva } from "class-variance-authority";
+import { ArrowBendDownLeftIcon } from "@phosphor-icons/react";
 import type {
   AnyPluginConfig,
   TElement,
   TSuggestionData,
   TSuggestionText,
   WithRequiredKey,
-} from 'platejs';
-import { KEYS } from 'platejs';
+} from "platejs";
+import { KEYS } from "platejs";
 import type {
   PlateEditor,
   PlateLeafProps,
   RenderNodeWrapper,
-} from 'platejs/react';
+} from "platejs/react";
 
-import { SuggestionPlugin } from '@platejs/suggestion/react';
-import { PlateLeaf, useEditorPlugin, usePluginOption } from 'platejs/react';
+import { SuggestionPlugin } from "@platejs/suggestion/react";
+import { PlateLeaf, useEditorPlugin, usePluginOption } from "platejs/react";
 
-import { cn } from '@/lib/utils';
-import type { SuggestionConfig } from '@/components/editor/plugins/suggestion-kit';
-import { voidRemoveSuggestionOverlayVariants } from '@/components/ui/suggestion-node-static';
+import { cn } from "@/lib/utils";
+import type { SuggestionConfig } from "@/components/editor/plugins/suggestion-kit";
+import { voidRemoveSuggestionOverlayVariants } from "@/components/ui/suggestion-node-static";
 
 const suggestionPlugin = SuggestionPlugin as WithRequiredKey<SuggestionConfig>;
 
 export const suggestionVariants = cva(
   cn(
-    'bg-emerald-100 text-emerald-700 no-underline transition-colors duration-200'
+    "bg-emerald-100 text-emerald-700 no-underline transition-colors duration-200",
   ),
   {
     defaultVariants: {
@@ -39,19 +39,19 @@ export const suggestionVariants = cva(
     },
     variants: {
       insertActive: {
-        false: '',
-        true: 'bg-emerald-200/80',
+        false: "",
+        true: "bg-emerald-200/80",
       },
       remove: {
-        false: '',
-        true: 'bg-red-100 text-red-700',
+        false: "",
+        true: "bg-red-100 text-red-700",
       },
       removeActive: {
-        false: '',
-        true: 'bg-red-200/80 no-underline',
+        false: "",
+        true: "bg-red-200/80 no-underline",
       },
     },
-  }
+  },
 );
 
 export function getBlockSuggestionWrapperClassName({
@@ -68,19 +68,19 @@ export function getBlockSuggestionWrapperClassName({
   isRemove: boolean;
 }) {
   return cn(
-    elementType === KEYS.columnGroup && 'flex size-full rounded',
+    elementType === KEYS.columnGroup && "flex size-full rounded",
     suggestionVariants({
       insertActive: isInsert && (isActive || isHover),
       remove: isRemove,
       removeActive: (isActive || isHover) && isRemove,
-    })
+    }),
   );
 }
 
 export function isVoidRemoveSuggestion(editor: PlateEditor, element: TElement) {
   return (
     editor.getApi(SuggestionPlugin).suggestion.suggestionData(element)?.type ===
-    'remove'
+    "remove"
   );
 }
 
@@ -112,7 +112,7 @@ export function SuggestionLineBreakAnchor({
   children,
   className,
 }: {
-  badgeProps?: React.ComponentProps<'span'>;
+  badgeProps?: React.ComponentProps<"span">;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -120,9 +120,9 @@ export function SuggestionLineBreakAnchor({
     <span
       {...badgeProps}
       className={cn(
-        'inline-flex h-[calc(1lh+2px)] w-[1lh] shrink-0 items-center justify-center leading-none',
+        "inline-flex h-[calc(1lh+2px)] w-[1lh] shrink-0 items-center justify-center leading-none",
         badgeProps?.className,
-        className
+        className,
       )}
       contentEditable={false}
     >
@@ -143,7 +143,7 @@ function SuggestionLineBreakElementAnchor({
   children,
   className,
 }: {
-  badgeProps?: React.ComponentProps<'span'>;
+  badgeProps?: React.ComponentProps<"span">;
   children: React.ReactElement<any>;
   className?: string;
 }) {
@@ -152,9 +152,9 @@ function SuggestionLineBreakElementAnchor({
     <span
       {...badgeProps}
       className={cn(
-        'inline-flex h-[calc(1lh+2px)] w-[1lh] shrink-0 items-center justify-center leading-none',
+        "inline-flex h-[calc(1lh+2px)] w-[1lh] shrink-0 items-center justify-center leading-none",
         badgeProps?.className,
-        className
+        className,
       )}
       contentEditable={false}
     >
@@ -162,14 +162,14 @@ function SuggestionLineBreakElementAnchor({
     </span>
   );
 
-  if (children.type === 'ol' || children.type === 'ul') {
+  if (children.type === "ol" || children.type === "ul") {
     const childNodes = React.Children.toArray(
-      (children.props as { children?: React.ReactNode }).children
+      (children.props as { children?: React.ReactNode }).children,
     );
     const lastIndex = childNodes.length - 1;
     const lastChild = childNodes[lastIndex];
 
-    if (!React.isValidElement(lastChild) || lastChild.type !== 'li') {
+    if (!React.isValidElement(lastChild) || lastChild.type !== "li") {
       return children;
     }
 
@@ -182,7 +182,7 @@ function SuggestionLineBreakElementAnchor({
             {badge}
           </>
         ),
-      }
+      },
     );
 
     return React.cloneElement(children as React.ReactElement<any>, {
@@ -190,7 +190,7 @@ function SuggestionLineBreakElementAnchor({
     });
   }
 
-  if (typeof children.type === 'string') {
+  if (typeof children.type === "string") {
     return (
       <>
         {children}
@@ -208,18 +208,18 @@ export function SuggestionLeaf(props: PlateLeafProps<TSuggestionText>) {
   const { api, setOption } = useEditorPlugin(suggestionPlugin);
   const leaf = props.leaf;
 
-  const leafId: string = api.suggestion.nodeId(leaf) ?? '';
-  const activeSuggestionId = usePluginOption(suggestionPlugin, 'activeId');
-  const hoverSuggestionId = usePluginOption(suggestionPlugin, 'hoverId');
+  const leafId: string = api.suggestion.nodeId(leaf) ?? "";
+  const activeSuggestionId = usePluginOption(suggestionPlugin, "activeId");
+  const hoverSuggestionId = usePluginOption(suggestionPlugin, "hoverId");
   const dataList = api.suggestion.dataList(leaf);
 
-  const hasRemove = dataList.some((data) => data.type === 'remove');
+  const hasRemove = dataList.some((data) => data.type === "remove");
   const hasActive = dataList.some((data) => data.id === activeSuggestionId);
   const hasHover = dataList.some((data) => data.id === hoverSuggestionId);
 
-  const diffOperation = { type: hasRemove ? 'delete' : 'insert' } as const;
+  const diffOperation = { type: hasRemove ? "delete" : "insert" } as const;
 
-  const Component = ({ delete: 'del', insert: 'ins', update: 'span' } as const)[
+  const Component = ({ delete: "del", insert: "ins", update: "span" } as const)[
     diffOperation.type
   ];
 
@@ -232,12 +232,12 @@ export function SuggestionLeaf(props: PlateLeafProps<TSuggestionText>) {
           insertActive: hasActive || hasHover,
           remove: hasRemove,
           removeActive: (hasActive || hasHover) && hasRemove,
-        })
+        }),
       )}
       attributes={{
         ...props.attributes,
-        onMouseEnter: () => setOption('hoverId', leafId),
-        onMouseLeave: () => setOption('hoverId', null),
+        onMouseEnter: () => setOption("hoverId", leafId),
+        onMouseLeave: () => setOption("hoverId", null),
       }}
     >
       {props.children}
@@ -274,11 +274,11 @@ export function SuggestionLineBreakContent({
   suggestionData: TSuggestionData;
 }) {
   const { isLineBreak, type } = suggestionData;
-  const isRemove = type === 'remove';
-  const isInsert = type === 'insert';
+  const isRemove = type === "remove";
+  const isInsert = type === "insert";
 
-  const activeSuggestionId = usePluginOption(suggestionPlugin, 'activeId');
-  const hoverSuggestionId = usePluginOption(suggestionPlugin, 'hoverId');
+  const activeSuggestionId = usePluginOption(suggestionPlugin, "activeId");
+  const hoverSuggestionId = usePluginOption(suggestionPlugin, "hoverId");
 
   const isActive = activeSuggestionId === suggestionData.id;
   const isHover = hoverSuggestionId === suggestionData.id;
@@ -286,21 +286,21 @@ export function SuggestionLineBreakContent({
   const { setOption } = useEditorPlugin(suggestionPlugin);
   const lineBreakBadgeClassName = cn(
     isInsert &&
-      'bg-transparent! text-emerald-700! transition-colors duration-200',
-    isInsert && (isActive || isHover) && 'bg-transparent! text-emerald-700!',
-    isRemove && 'bg-transparent! text-red-700! transition-colors duration-200',
-    isRemove && (isActive || isHover) && 'bg-transparent! text-red-700!'
+      "bg-transparent! text-emerald-700! transition-colors duration-200",
+    isInsert && (isActive || isHover) && "bg-transparent! text-emerald-700!",
+    isRemove && "bg-transparent! text-red-700! transition-colors duration-200",
+    isRemove && (isActive || isHover) && "bg-transparent! text-red-700!",
   );
 
   return (
     <>
       {isLineBreak ? (
-        React.isValidElement(children) && typeof children.type !== 'string' ? (
+        React.isValidElement(children) && typeof children.type !== "string" ? (
           <SuggestionLineBreakElementAnchor
             badgeProps={{
               onClick: (event) => {
                 event.stopPropagation();
-                setOption('activeId', suggestionData.id);
+                setOption("activeId", suggestionData.id);
               },
               onMouseDown: (event) => {
                 event.preventDefault();
@@ -311,12 +311,12 @@ export function SuggestionLineBreakContent({
             {children}
           </SuggestionLineBreakElementAnchor>
         ) : React.isValidElement(children) &&
-          (children.type === 'ol' || children.type === 'ul') ? (
+          (children.type === "ol" || children.type === "ul") ? (
           <SuggestionLineBreakElementAnchor
             badgeProps={{
               onClick: (event) => {
                 event.stopPropagation();
-                setOption('activeId', suggestionData.id);
+                setOption("activeId", suggestionData.id);
               },
               onMouseDown: (event) => {
                 event.preventDefault();
@@ -331,7 +331,7 @@ export function SuggestionLineBreakContent({
             badgeProps={{
               onClick: (event) => {
                 event.stopPropagation();
-                setOption('activeId', suggestionData.id);
+                setOption("activeId", suggestionData.id);
               },
               onMouseDown: (event) => {
                 event.preventDefault();
@@ -351,8 +351,8 @@ export function SuggestionLineBreakContent({
             isInsert,
             isRemove,
           })}
-          onMouseEnter={() => setOption('hoverId', suggestionData.id)}
-          onMouseLeave={() => setOption('hoverId', null)}
+          onMouseEnter={() => setOption("hoverId", suggestionData.id)}
+          onMouseLeave={() => setOption("hoverId", null)}
           data-block-suggestion="true"
         >
           {children}

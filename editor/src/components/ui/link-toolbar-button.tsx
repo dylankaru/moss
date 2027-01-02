@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
 import {
   useLinkToolbarButton,
   useLinkToolbarButtonState,
-} from '@platejs/link/react';
-import { ToolbarButton } from './toolbar';
+} from "@platejs/link/react";
+import { ToolbarButton } from "./toolbar";
 import { LinkIcon } from "@phosphor-icons/react";
 
 export function LinkToolbarButton(
-  props: React.ComponentProps<typeof ToolbarButton>
+  props: React.ComponentProps<typeof ToolbarButton>,
 ) {
   const state = useLinkToolbarButtonState();
   const { props: buttonProps } = useLinkToolbarButton(state);

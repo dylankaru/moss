@@ -84,12 +84,57 @@ export interface Material {
 // Partial ratios follow the modes of small struck objects: a free bar for
 // wood and metal, a cup for glass, a tuned bar for the mallet.
 export const MATERIALS = {
-  wood: { partials: [[1, 1], [2.76, 0.3], [5.4, 0.08]], damping: 1.3 },
-  plastic: { partials: [[1, 1], [2.43, 0.4], [4.86, 0.14]], damping: 0.9 },
-  glass: { partials: [[1, 1], [2.32, 0.42], [4.25, 0.2], [6.63, 0.08]], damping: 0.55 },
-  metal: { partials: [[1, 1], [2.76, 0.5], [5.4, 0.26], [8.93, 0.1]], damping: 0.4 },
-  mallet: { partials: [[1, 1], [3.99, 0.2], [9.14, 0.05]], damping: 0.8 },
-  bell: { partials: [[1, 1], [2.0, 0.34], [2.76, 0.2], [5.4, 0.07]], damping: 0.5 },
+  wood: {
+    partials: [
+      [1, 1],
+      [2.76, 0.3],
+      [5.4, 0.08],
+    ],
+    damping: 1.3,
+  },
+  plastic: {
+    partials: [
+      [1, 1],
+      [2.43, 0.4],
+      [4.86, 0.14],
+    ],
+    damping: 0.9,
+  },
+  glass: {
+    partials: [
+      [1, 1],
+      [2.32, 0.42],
+      [4.25, 0.2],
+      [6.63, 0.08],
+    ],
+    damping: 0.55,
+  },
+  metal: {
+    partials: [
+      [1, 1],
+      [2.76, 0.5],
+      [5.4, 0.26],
+      [8.93, 0.1],
+    ],
+    damping: 0.4,
+  },
+  mallet: {
+    partials: [
+      [1, 1],
+      [3.99, 0.2],
+      [9.14, 0.05],
+    ],
+    damping: 0.8,
+  },
+  bell: {
+    partials: [
+      [1, 1],
+      [2.0, 0.34],
+      [2.76, 0.2],
+      [5.4, 0.07],
+    ],
+    damping: 0.5,
+  },
 } satisfies Record<string, Material>;
 
 /** A struck object: one partial per mode of its material, each with its own decay. */
@@ -209,7 +254,13 @@ function roomFor(context: BaseAudioContext, destination: AudioNode) {
 }
 
 /** A linear attack to `peak`, then an exponential fall to silence. */
-function envelope(param: AudioParam, start: number, attack: number, decay: number, peak: number) {
+function envelope(
+  param: AudioParam,
+  start: number,
+  attack: number,
+  decay: number,
+  peak: number,
+) {
   param.setValueAtTime(0, start);
   param.linearRampToValueAtTime(Math.max(peak, SILENT), start + attack);
   param.exponentialRampToValueAtTime(SILENT, start + attack + decay);
@@ -220,16 +271,30 @@ function voiceFor(target: SoundTarget, output: AudioNode): Voice {
   // Partials above this only add hiss on small speakers, or alias near Nyquist.
   const ceiling = Math.min(12000, context.sampleRate * 0.45);
 
-  const tone: Voice["tone"] = ({ type = "sine", freq, to, glide, bend, at = 0, attack = 0.002, decay, gain }) => {
+  const tone: Voice["tone"] = ({
+    type = "sine",
+    freq,
+    to,
+    glide,
+    bend,
+    at = 0,
+    attack = 0.002,
+    decay,
+    gain,
+  }) => {
     const start = when + at;
     const osc = context.createOscillator();
     const amp = context.createGain();
     osc.type = type;
     const base = freq * pitch;
     osc.frequency.setValueAtTime(base * (bend ?? 1), start);
-    if (bend !== undefined) osc.frequency.exponentialRampToValueAtTime(base, start + SETTLE);
+    if (bend !== undefined)
+      osc.frequency.exponentialRampToValueAtTime(base, start + SETTLE);
     if (to !== undefined) {
-      osc.frequency.exponentialRampToValueAtTime(to * pitch, start + Math.max(glide ?? attack + decay, SETTLE));
+      osc.frequency.exponentialRampToValueAtTime(
+        to * pitch,
+        start + Math.max(glide ?? attack + decay, SETTLE),
+      );
     }
     envelope(amp.gain, start, attack, decay, gain);
     osc.connect(amp).connect(output);
@@ -237,7 +302,16 @@ function voiceFor(target: SoundTarget, output: AudioNode): Voice {
     osc.stop(start + attack + decay + 0.02);
   };
 
-  const noise: Voice["noise"] = ({ filter = "bandpass", freq, to, q = 1, at = 0, attack = 0.002, decay, gain }) => {
+  const noise: Voice["noise"] = ({
+    filter = "bandpass",
+    freq,
+    to,
+    q = 1,
+    at = 0,
+    attack = 0.002,
+    decay,
+    gain,
+  }) => {
     const start = when + at;
     const source = context.createBufferSource();
     const shape = context.createBiquadFilter();
@@ -247,7 +321,10 @@ function voiceFor(target: SoundTarget, output: AudioNode): Voice {
     shape.Q.value = q;
     shape.frequency.setValueAtTime(freq * pitch, start);
     if (to !== undefined) {
-      shape.frequency.exponentialRampToValueAtTime(to * pitch, start + attack + decay);
+      shape.frequency.exponentialRampToValueAtTime(
+        to * pitch,
+        start + attack + decay,
+      );
     }
     envelope(amp.gain, start, attack, decay, gain);
     source.connect(shape).connect(amp).connect(output);
@@ -261,10 +338,18 @@ function voiceFor(target: SoundTarget, output: AudioNode): Voice {
     noise,
     click({ freq, q = 2, at = 0, decay = 0.005, gain }) {
       // A little spread on the band, so no two contacts are identical.
-      noise({ freq: freq * (0.94 + Math.random() * 0.12), q, at, attack: 0.0005, decay, gain });
+      noise({
+        freq: freq * (0.94 + Math.random() * 0.12),
+        q,
+        at,
+        attack: 0.0005,
+        decay,
+        gain,
+      });
     },
     strike({ freq, material = "plastic", bend = 1.01, at = 0, decay, gain }) {
-      const { partials, damping } = typeof material === "string" ? MATERIALS[material] : material;
+      const { partials, damping } =
+        typeof material === "string" ? MATERIALS[material] : material;
       for (const [ratio, level] of partials) {
         if (freq * ratio * pitch * bend > ceiling) continue;
         tone({
@@ -282,7 +367,13 @@ function voiceFor(target: SoundTarget, output: AudioNode): Voice {
 }
 
 /** Turns a recipe into a playable sound. */
-export function defineSound({ name, duration, vary = 0, room = 0.12, build }: SoundRecipe): Sound {
+export function defineSound({
+  name,
+  duration,
+  vary = 0,
+  room = 0.12,
+  build,
+}: SoundRecipe): Sound {
   const render = (target: SoundTarget) => {
     const { context, destination } = target;
     const output = context.createGain();
