@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
 import {
   type FloatingToolbarState,
@@ -8,20 +8,20 @@ import {
   offset,
   useFloatingToolbar,
   useFloatingToolbarState,
-} from '@platejs/floating';
-import { useComposedRef } from '@udecode/cn';
-import { KEYS } from 'platejs';
+} from "@platejs/floating";
+import { useComposedRef } from "@udecode/cn";
+import { KEYS } from "platejs";
 import {
   useEditorId,
   useEditorRef,
   useEditorSelection,
   useEventEditorValue,
   usePluginOption,
-} from 'platejs/react';
+} from "platejs/react";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
-import { Toolbar } from './toolbar';
+import { Toolbar } from "./toolbar";
 
 export function FloatingToolbar({
   children,
@@ -33,8 +33,8 @@ export function FloatingToolbar({
 }) {
   const editorId = useEditorId();
   const editor = useEditorRef();
-  const focusedEditorId = useEventEditorValue('focus');
-  const isFloatingLinkOpen = !!usePluginOption({ key: KEYS.link }, 'mode');
+  const focusedEditorId = useEventEditorValue("focus");
+  const isFloatingLinkOpen = !!usePluginOption({ key: KEYS.link }, "mode");
 
   const floatingToolbarState = useFloatingToolbarState({
     editorId,
@@ -46,20 +46,20 @@ export function FloatingToolbar({
         offset(12),
         flip({
           fallbackPlacements: [
-            'top-start',
-            'top-end',
-            'bottom-start',
-            'bottom-end',
+            "top-start",
+            "top-end",
+            "bottom-start",
+            "bottom-end",
           ],
           padding: 12,
         }),
         // webkit jitters toolbar contents when it sits on a fractional pixel apparently
         {
-          name: 'wholePixels',
+          name: "wholePixels",
           fn: ({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }),
         },
       ],
-      placement: 'top',
+      placement: "top",
       ...state?.floatingOptions,
     },
   });
@@ -83,17 +83,17 @@ export function FloatingToolbar({
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || dismissed || !editor.api.isExpanded()) return;
+      if (e.key !== "Escape" || dismissed || !editor.api.isExpanded()) return;
       // leave Escape alone inside menus and popups
-      if (!(e.target as HTMLElement).closest('[data-slate-editor]')) return;
+      if (!(e.target as HTMLElement).closest("[data-slate-editor]")) return;
 
       e.preventDefault();
       e.stopPropagation();
       setDismissed(true);
     };
 
-    document.addEventListener('keydown', onKeyDown, true);
-    return () => document.removeEventListener('keydown', onKeyDown, true);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
   }, [editor, dismissed]);
 
   if (hidden || dismissed) return null;
@@ -105,9 +105,9 @@ export function FloatingToolbar({
         {...rootProps}
         ref={ref}
         className={cn(
-          'scrollbar-hide absolute z-50 overflow-x-auto whitespace-nowrap rounded-md border bg-popover p-1 opacity-100 shadow-md print:hidden',
-          'max-w-[80vw]',
-          className
+          "scrollbar-hide absolute z-50 overflow-x-auto whitespace-nowrap rounded-md border bg-popover p-1 opacity-100 shadow-md print:hidden",
+          "max-w-[80vw]",
+          className,
         )}
       >
         {children}

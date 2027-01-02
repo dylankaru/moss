@@ -1,18 +1,15 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
+import type { DropdownMenuProps } from "@radix-ui/react-dropdown-menu";
 
-import { PlaceholderPlugin } from '@platejs/media/react';
-import {
-  FileArrowUpIcon,
-  FilmSlateIcon
-} from '@phosphor-icons/react';
-import { isUrl, KEYS } from 'platejs';
-import { useEditorRef } from 'platejs/react';
-import { toast } from 'sonner';
-import { useFilePicker } from 'use-file-picker';
+import { PlaceholderPlugin } from "@platejs/media/react";
+import { FileArrowUpIcon, FilmSlateIcon } from "@phosphor-icons/react";
+import { isUrl, KEYS } from "platejs";
+import { useEditorRef } from "platejs/react";
+import { toast } from "sonner";
+import { useFilePicker } from "use-file-picker";
 
 import {
   AlertDialog,
@@ -23,21 +20,21 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 
 import {
   ToolbarSplitButton,
   ToolbarSplitButtonPrimary,
   ToolbarSplitButtonSecondary,
-} from './toolbar';
+} from "./toolbar";
 import { RecordIcon, ImageIcon, LinkIcon } from "@phosphor-icons/react";
 
 const MEDIA_CONFIG: Record<
@@ -50,28 +47,50 @@ const MEDIA_CONFIG: Record<
   }
 > = {
   [KEYS.audio]: {
-    accept: ['audio/mpeg', 'audio/aac', 'audio/opus', 'audio/ogg', 'audio/flac', 'audio/alac', 'audio/wav'],
+    accept: [
+      "audio/mpeg",
+      "audio/aac",
+      "audio/opus",
+      "audio/ogg",
+      "audio/flac",
+      "audio/alac",
+      "audio/wav",
+    ],
     icon: <RecordIcon strokeWidth={2} className="size-4" />,
-    title: 'Insert Audio',
-    tooltip: 'Audio',
+    title: "Insert Audio",
+    tooltip: "Audio",
   },
   [KEYS.file]: {
-    accept: ['*'],
+    accept: ["*"],
     icon: <FileArrowUpIcon className="size-4" />,
-    title: 'Insert File',
-    tooltip: 'File',
+    title: "Insert File",
+    tooltip: "File",
   },
   [KEYS.img]: {
-    accept: ['image/png','image/jpeg', 'image/webp', 'image/gif', 'image/heif', 'image/svg+xml', 'image/heic'],
+    accept: [
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+      "image/gif",
+      "image/heif",
+      "image/svg+xml",
+      "image/heic",
+    ],
     icon: <ImageIcon strokeWidth={2} className="size-4" />,
-    title: 'Insert Image',
-    tooltip: 'Image',
+    title: "Insert Image",
+    tooltip: "Image",
   },
   [KEYS.video]: {
-    accept: ['video/mp4', 'video/quicktime', 'video/x-matroska', 'video/webm', 'video/x-msvideo'],
+    accept: [
+      "video/mp4",
+      "video/quicktime",
+      "video/x-matroska",
+      "video/webm",
+      "video/x-msvideo",
+    ],
     icon: <FilmSlateIcon className="size-4" />,
-    title: 'Insert Video',
-    tooltip: 'Video',
+    title: "Insert Video",
+    tooltip: "Video",
   },
 };
 
@@ -100,7 +119,7 @@ export function MediaToolbarButton({
           openFilePicker();
         }}
         onKeyDown={(e) => {
-          if (e.key === 'ArrowDown') {
+          if (e.key === "ArrowDown") {
             e.preventDefault();
             setOpen(true);
           }
@@ -168,15 +187,15 @@ function MediaUrlDialogContent({
   setOpen: (value: boolean) => void;
 }) {
   const editor = useEditorRef();
-  const [url, setUrl] = React.useState('');
+  const [url, setUrl] = React.useState("");
 
   const embedMedia = React.useCallback(() => {
-    if (!isUrl(url)) return toast.error('Invalid URL');
+    if (!isUrl(url)) return toast.error("Invalid URL");
 
     setOpen(false);
     editor.tf.insertNodes({
-      children: [{ text: '' }],
-      name: nodeType === KEYS.file ? url.split('/').pop() : undefined,
+      children: [{ text: "" }],
+      name: nodeType === KEYS.file ? url.split("/").pop() : undefined,
       type: nodeType,
       url,
     });
@@ -201,7 +220,7 @@ function MediaUrlDialogContent({
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') embedMedia();
+            if (e.key === "Enter") embedMedia();
           }}
           placeholder=""
           type="url"

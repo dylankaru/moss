@@ -1,36 +1,36 @@
-import * as React from 'react';
+import * as React from "react";
 
-import type { TEquationElement } from 'platejs';
-import type { SlateElementProps } from 'platejs/static';
+import type { TEquationElement } from "platejs";
+import type { SlateElementProps } from "platejs/static";
 
-import { getEquationHtml } from '@platejs/math';
-import { RadicalIcon } from '@phosphor-icons/react';
-import { SlateElement } from 'platejs/static';
+import { getEquationHtml } from "@platejs/math";
+import { RadicalIcon } from "@phosphor-icons/react";
+import { SlateElement } from "platejs/static";
 
-import { cn } from '@/lib/utils';
-import { inlineSuggestionVariants } from '@/lib/suggestion';
+import { cn } from "@/lib/utils";
+import { inlineSuggestionVariants } from "@/lib/suggestion";
 
 export function EquationElementStatic(
-  props: SlateElementProps<TEquationElement>
+  props: SlateElementProps<TEquationElement>,
 ) {
   const { element } = props;
   const texExpression =
-    typeof element.texExpression === 'string' ||
-    typeof element.texExpression === 'number' ||
-    typeof element.texExpression === 'boolean'
+    typeof element.texExpression === "string" ||
+    typeof element.texExpression === "number" ||
+    typeof element.texExpression === "boolean"
       ? String(element.texExpression)
-      : '';
+      : "";
 
   const html = getEquationHtml({
     element,
     options: {
       displayMode: true,
-      errorColor: '#cc0000',
+      errorColor: "#cc0000",
       fleqn: false,
       leqno: false,
-      macros: { '\\f': '#1f(#2)' },
-      output: 'htmlAndMathml',
-      strict: 'warn',
+      macros: { "\\f": "#1f(#2)" },
+      output: "htmlAndMathml",
+      strict: "warn",
       throwOnError: false,
       trust: false,
     },
@@ -40,8 +40,8 @@ export function EquationElementStatic(
     <SlateElement className="my-1" {...props}>
       <div
         className={cn(
-          'group flex select-none items-center justify-center rounded-sm hover:bg-primary/10 data-[selected=true]:bg-primary/10',
-          texExpression.length === 0 ? 'bg-muted p-3 pr-9' : 'px-2 py-1'
+          "group flex select-none items-center justify-center rounded-sm hover:bg-primary/10 data-[selected=true]:bg-primary/10",
+          texExpression.length === 0 ? "bg-muted p-3 pr-9" : "px-2 py-1",
         )}
       >
         {texExpression.length > 0 ? (
@@ -63,24 +63,24 @@ export function EquationElementStatic(
 }
 
 export function InlineEquationElementStatic(
-  props: SlateElementProps<TEquationElement>
+  props: SlateElementProps<TEquationElement>,
 ) {
   const texExpression =
-    typeof props.element.texExpression === 'string' ||
-    typeof props.element.texExpression === 'number' ||
-    typeof props.element.texExpression === 'boolean'
+    typeof props.element.texExpression === "string" ||
+    typeof props.element.texExpression === "number" ||
+    typeof props.element.texExpression === "boolean"
       ? String(props.element.texExpression)
-      : '';
+      : "";
   const html = getEquationHtml({
     element: props.element,
     options: {
       displayMode: true,
-      errorColor: '#cc0000',
+      errorColor: "#cc0000",
       fleqn: false,
       leqno: false,
-      macros: { '\\f': '#1f(#2)' },
-      output: 'htmlAndMathml',
-      strict: 'warn',
+      macros: { "\\f": "#1f(#2)" },
+      output: "htmlAndMathml",
+      strict: "warn",
       throwOnError: false,
       trust: false,
     },
@@ -94,16 +94,16 @@ export function InlineEquationElementStatic(
       <div
         className={cn(
           'after:-top-0.5 after:-left-1 after:absolute after:inset-0 after:z-1 after:h-[calc(100%)+4px] after:w-[calc(100%+8px)] after:rounded-sm after:content-[""]',
-          'h-6',
+          "h-6",
           inlineSuggestionVariants(),
           texExpression.length === 0 &&
-            'text-muted-foreground after:bg-neutral-500/10'
+            "text-muted-foreground after:bg-neutral-500/10",
         )}
       >
         <span
           className={cn(
-            texExpression.length === 0 && 'hidden',
-            'font-mono leading-none'
+            texExpression.length === 0 && "hidden",
+            "font-mono leading-none",
           )}
           dangerouslySetInnerHTML={{ __html: html }}
         />
@@ -118,20 +118,20 @@ export function InlineEquationElementStatic(
  * Displays LaTeX source code with styling.
  */
 export function EquationElementDocx(
-  props: SlateElementProps<TEquationElement>
+  props: SlateElementProps<TEquationElement>,
 ) {
   const { element } = props;
   const texExpression =
-    typeof element.texExpression === 'string' ||
-    typeof element.texExpression === 'number' ||
-    typeof element.texExpression === 'boolean'
+    typeof element.texExpression === "string" ||
+    typeof element.texExpression === "number" ||
+    typeof element.texExpression === "boolean"
       ? String(element.texExpression)
-      : '';
+      : "";
 
   if (!texExpression) {
     return (
       <SlateElement {...props}>
-        <p style={{ color: '#888', fontStyle: 'italic' }}>[Empty equation]</p>
+        <p style={{ color: "#888", fontStyle: "italic" }}>[Empty equation]</p>
         {props.children}
       </SlateElement>
     );
@@ -141,10 +141,10 @@ export function EquationElementDocx(
     <SlateElement {...props}>
       <p
         style={{
-          fontFamily: 'Cambria Math, Consolas, monospace',
-          fontSize: '12pt',
-          margin: '8pt 0',
-          textAlign: 'center',
+          fontFamily: "Cambria Math, Consolas, monospace",
+          fontSize: "12pt",
+          margin: "8pt 0",
+          textAlign: "center",
         }}
       >
         {texExpression}
@@ -159,20 +159,20 @@ export function EquationElementDocx(
  * Displays LaTeX source code inline.
  */
 export function InlineEquationElementDocx(
-  props: SlateElementProps<TEquationElement>
+  props: SlateElementProps<TEquationElement>,
 ) {
   const { element } = props;
   const texExpression =
-    typeof element.texExpression === 'string' ||
-    typeof element.texExpression === 'number' ||
-    typeof element.texExpression === 'boolean'
+    typeof element.texExpression === "string" ||
+    typeof element.texExpression === "number" ||
+    typeof element.texExpression === "boolean"
       ? String(element.texExpression)
-      : '';
+      : "";
 
   if (!texExpression) {
     return (
       <SlateElement {...props} as="span">
-        <span style={{ color: '#888', fontStyle: 'italic' }}>[equation]</span>
+        <span style={{ color: "#888", fontStyle: "italic" }}>[equation]</span>
         {props.children}
       </SlateElement>
     );
@@ -182,7 +182,7 @@ export function InlineEquationElementDocx(
     <SlateElement {...props} as="span">
       <span
         style={{
-          fontFamily: 'Cambria Math, Consolas, monospace',
+          fontFamily: "Cambria Math, Consolas, monospace",
         }}
       >
         {texExpression}

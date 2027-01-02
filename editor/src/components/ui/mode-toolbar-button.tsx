@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import { SuggestionPlugin } from '@platejs/suggestion/react';
+import { SuggestionPlugin } from "@platejs/suggestion/react";
 import {
   type DropdownMenuProps,
   DropdownMenuItemIndicator,
-} from '@radix-ui/react-dropdown-menu';
-import { PencilLineIcon, PenNibStraightIcon } from '@phosphor-icons/react';
+} from "@radix-ui/react-dropdown-menu";
+import { PencilLineIcon, PenNibStraightIcon } from "@phosphor-icons/react";
 import {
   useEditorReadOnly,
   useEditorRef,
   usePluginOption,
-} from 'platejs/react';
+} from "platejs/react";
 
 import {
   DropdownMenu,
@@ -20,9 +20,9 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 
-import { ToolbarButton } from './toolbar';
+import { ToolbarButton } from "./toolbar";
 import { CheckIcon, EyeIcon } from "@phosphor-icons/react";
 
 export function ModeToolbarButton(props: DropdownMenuProps) {
@@ -30,26 +30,26 @@ export function ModeToolbarButton(props: DropdownMenuProps) {
   const readOnly = useEditorReadOnly();
   const [open, setOpen] = React.useState(false);
 
-  const isSuggesting = usePluginOption(SuggestionPlugin, 'isSuggesting');
+  const isSuggesting = usePluginOption(SuggestionPlugin, "isSuggesting");
 
-  let value = 'editing';
+  let value = "editing";
 
-  if (readOnly) value = 'viewing';
+  if (readOnly) value = "viewing";
 
-  if (isSuggesting) value = 'suggestion';
+  if (isSuggesting) value = "suggestion";
 
   const item: Record<string, { icon: React.ReactNode; label: string }> = {
     editing: {
       icon: <PenNibStraightIcon />,
-      label: 'Editing',
+      label: "Editing",
     },
     suggestion: {
       icon: <PencilLineIcon />,
-      label: 'Suggestion',
+      label: "Suggestion",
     },
     viewing: {
       icon: <EyeIcon strokeWidth={2} />,
-      label: 'Viewing',
+      label: "Viewing",
     },
   };
 
@@ -65,21 +65,21 @@ export function ModeToolbarButton(props: DropdownMenuProps) {
       <DropdownMenuContent align="start" className="min-w-[180px]">
         <DropdownMenuRadioGroup
           onValueChange={(newValue) => {
-            if (newValue === 'viewing') {
+            if (newValue === "viewing") {
               editor.store.setReadOnly(true);
 
               return;
             }
             editor.store.setReadOnly(false);
 
-            if (newValue === 'suggestion') {
-              editor.setOption(SuggestionPlugin, 'isSuggesting', true);
+            if (newValue === "suggestion") {
+              editor.setOption(SuggestionPlugin, "isSuggesting", true);
 
               return;
             }
-            editor.setOption(SuggestionPlugin, 'isSuggesting', false);
+            editor.setOption(SuggestionPlugin, "isSuggesting", false);
 
-            if (newValue === 'editing') {
+            if (newValue === "editing") {
               editor.tf.focus();
 
               return;

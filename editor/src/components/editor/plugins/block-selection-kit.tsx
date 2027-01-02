@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { BlockSelectionPlugin } from '@platejs/selection/react';
-import { getPluginTypes, isHotkey, KEYS } from 'platejs';
+import { BlockSelectionPlugin } from "@platejs/selection/react";
+import { getPluginTypes, isHotkey, KEYS } from "platejs";
 
-import { BlockSelection } from '@/components/ui/block-selection';
+import { BlockSelection } from "@/components/ui/block-selection";
 
 export const hasSelectableClass = ({
   attributes,
@@ -14,8 +14,8 @@ export const hasSelectableClass = ({
 }) =>
   [className, attributes.className]
     .filter(Boolean)
-    .join(' ')
-    .includes('slate-selectable');
+    .join(" ")
+    .includes("slate-selectable");
 
 export const BlockSelectionKit = [
   BlockSelectionPlugin.configure(({ editor }) => ({
@@ -23,10 +23,10 @@ export const BlockSelectionKit = [
       enableContextMenu: true,
       isSelectable: (element) =>
         !getPluginTypes(editor, [KEYS.column, KEYS.codeLine, KEYS.td]).includes(
-          element.type
+          element.type,
         ),
       onKeyDownSelecting: (editor, e) => {
-        if (isHotkey('mod+j')(e)) {
+        if (isHotkey("mod+j")(e)) {
           // no functionality anymore
         }
       },

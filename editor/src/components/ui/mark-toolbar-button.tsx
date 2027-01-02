@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { TElement } from 'platejs';
+import type { TElement } from "platejs";
 
-import { KEYS } from 'platejs';
+import { KEYS } from "platejs";
 import {
   useMarkToolbarButton,
   useMarkToolbarButtonState,
   useSelectionFragmentProp,
-} from 'platejs/react';
+} from "platejs/react";
 
-import { getBlockType } from '@/components/editor/transforms';
+import { getBlockType } from "@/components/editor/transforms";
 
-import { ToolbarButton } from './toolbar';
+import { ToolbarButton } from "./toolbar";
 
-const HEADINGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
+const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
 
 export function MarkToolbarButton({
   clear,
@@ -34,7 +34,7 @@ export function MarkToolbarButton({
   });
 
   const lockedBold =
-    nodeType === KEYS.bold && HEADINGS.includes(blockType ?? '');
+    nodeType === KEYS.bold && HEADINGS.includes(blockType ?? "");
 
   return (
     <ToolbarButton

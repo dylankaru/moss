@@ -42,12 +42,17 @@ export function SoundProvider({
   children,
 }: Partial<SoundSettings> & { children: ReactNode }) {
   const depth = useContext(SoundContext).depth + 1;
-  const value = useMemo(() => ({ enabled, volume, depth }), [enabled, volume, depth]);
+  const value = useMemo(
+    () => ({ enabled, volume, depth }),
+    [enabled, volume, depth],
+  );
 
   // Module-level as well (lib/audio-context.ts), so players outside React
   // and `sound.play()` obey it too.
   const entry = useRef<SoundSettingsEntry>({ depth, enabled, volume });
-  const registration = useRef<ReturnType<typeof registerSoundSettings> | null>(null);
+  const registration = useRef<ReturnType<typeof registerSoundSettings> | null>(
+    null,
+  );
   useEffect(() => {
     registration.current = registerSoundSettings(entry.current);
     return () => {
@@ -60,7 +65,9 @@ export function SoundProvider({
     registration.current?.update();
   }, [depth, enabled, volume]);
 
-  return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
+  return (
+    <SoundContext.Provider value={value}>{children}</SoundContext.Provider>
+  );
 }
 
 export function useSoundSettings(): SoundSettings {
@@ -78,7 +85,10 @@ export interface UseSoundOptions {
  * A stable `play()` for one sound. It does nothing while disabled or muted,
  * and keeps the shared audio context warm only while it can play.
  */
-export function useSound(sound: Sound, { enabled = true, volume = 1 }: UseSoundOptions = {}) {
+export function useSound(
+  sound: Sound,
+  { enabled = true, volume = 1 }: UseSoundOptions = {},
+) {
   const settings = useSoundSettings();
   const on = enabled && settings.enabled && settings.volume > 0 && volume > 0;
   // Read by the stable callback, so a caller's effects don't re-run when
@@ -96,6 +106,9 @@ export function useSound(sound: Sound, { enabled = true, volume = 1 }: UseSoundO
   return useCallback((options?: PlayOptions) => {
     const current = latest.current;
     if (!current.on) return;
-    current.sound.play({ ...options, volume: (options?.volume ?? 1) * current.volume });
+    current.sound.play({
+      ...options,
+      volume: (options?.volume ?? 1) * current.volume,
+    });
   }, []);
 }

@@ -22,7 +22,10 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { MENU_ITEM_CLASS, MenuItemHighlight } from "@/components/motion/menu/menu-item-highlight";
+import {
+  MENU_ITEM_CLASS,
+  MenuItemHighlight,
+} from "@/components/motion/menu/menu-item-highlight";
 import { SPRING_MORPH } from "@/lib/ease";
 import { type DismissReason, useDismiss } from "@/lib/hooks/use-dismiss";
 import { type ListboxRow, useListbox } from "@/lib/hooks/use-listbox";
@@ -135,7 +138,8 @@ export function MorphSelect({
         }
         setInstant(now);
       }
-      if (next && rootRef.current) setRect(rootRef.current.getBoundingClientRect());
+      if (next && rootRef.current)
+        setRect(rootRef.current.getBoundingClientRect());
       setOpenState(next);
     },
     [open, playOpen, playClose],
@@ -152,7 +156,10 @@ export function MorphSelect({
   const close = useCallback(
     (quiet = false, now = false) => {
       const focused = document.activeElement;
-      if (rootRef.current?.contains(focused) || panelRef.current?.contains(focused))
+      if (
+        rootRef.current?.contains(focused) ||
+        panelRef.current?.contains(focused)
+      )
         restoreFocus.current = true;
       setOpen(false, quiet, now);
     },
@@ -175,13 +182,16 @@ export function MorphSelect({
     [controlled, onValueChange, close, playSelect],
   );
 
-  const register = useCallback((v: string, label: string, disabled: boolean) => {
-    setLabels((m) => {
-      const next = new Map(m);
-      next.set(v, { label, disabled, count: (m.get(v)?.count ?? 0) + 1 });
-      return next;
-    });
-  }, []);
+  const register = useCallback(
+    (v: string, label: string, disabled: boolean) => {
+      setLabels((m) => {
+        const next = new Map(m);
+        next.set(v, { label, disabled, count: (m.get(v)?.count ?? 0) + 1 });
+        return next;
+      });
+    },
+    [],
+  );
   const unregister = useCallback((v: string) => {
     setLabels((m) => {
       const entry = m.get(v);
@@ -194,7 +204,8 @@ export function MorphSelect({
   }, []);
 
   const dismiss = useCallback(
-    (reason: DismissReason) => (reason === "escape" ? close(false, true) : setOpen(false)),
+    (reason: DismissReason) =>
+      reason === "escape" ? close(false, true) : setOpen(false),
     [close, setOpen],
   );
   useDismiss(open, dismiss, rootRef, {
@@ -268,14 +279,22 @@ export interface MorphSelectValueProps {
   className?: string;
 }
 
-export function MorphSelectValue({ placeholder, className }: MorphSelectValueProps) {
+export function MorphSelectValue({
+  placeholder,
+  className,
+}: MorphSelectValueProps) {
   const ctx = useMorphContext("MorphSelectValue");
   useEffect(() => {
     if (placeholder) ctx.setPlaceholder(placeholder);
   }, [placeholder, ctx.setPlaceholder]);
   const label = ctx.labelFor(ctx.value);
   return (
-    <span className={cn(label ? "text-foreground" : "text-muted-foreground", className)}>
+    <span
+      className={cn(
+        label ? "text-foreground" : "text-muted-foreground",
+        className,
+      )}
+    >
       {label ?? placeholder ?? "Select"}
     </span>
   );
@@ -286,7 +305,10 @@ export interface MorphSelectTriggerProps {
   children: ReactNode;
 }
 
-export function MorphSelectTrigger({ className, children }: MorphSelectTriggerProps) {
+export function MorphSelectTrigger({
+  className,
+  children,
+}: MorphSelectTriggerProps) {
   const ctx = useMorphContext("MorphSelectTrigger");
   return (
     <>
@@ -346,7 +368,10 @@ export interface MorphSelectContentProps {
   children: ReactNode;
 }
 
-export function MorphSelectContent({ className, children }: MorphSelectContentProps) {
+export function MorphSelectContent({
+  className,
+  children,
+}: MorphSelectContentProps) {
   const ctx = useMorphContext("MorphSelectContent");
   const label = ctx.labelFor(ctx.value);
   const listRef = useRef<HTMLUListElement>(null);
@@ -372,7 +397,11 @@ export function MorphSelectContent({ className, children }: MorphSelectContentPr
           ref={ctx.panelRef}
           layoutRoot
           className="ignore-click-outside/toolbar fixed z-50"
-          style={{ top: ctx.rect?.top, left: ctx.rect?.left, width: ctx.rect?.width }}
+          style={{
+            top: ctx.rect?.top,
+            left: ctx.rect?.left,
+            width: ctx.rect?.width,
+          }}
         >
           <AnimatePresence initial={false} mode="popLayout">
             {ctx.open ? (
@@ -396,7 +425,9 @@ export function MorphSelectContent({ className, children }: MorphSelectContentPr
                         aria-haspopup="listbox"
                         aria-expanded
                         aria-controls={ctx.listId}
-                        onClick={(event) => ctx.close(false, event.detail === 0)}
+                        onClick={(event) =>
+                          ctx.close(false, event.detail === 0)
+                        }
                         className={cn(ROW, "outline-none")}
                       >
                         <span
@@ -410,7 +441,9 @@ export function MorphSelectContent({ className, children }: MorphSelectContentPr
                         <motion.span
                           aria-hidden
                           animate={{ rotate: 180 }}
-                          transition={ctx.reduce || ctx.instant ? INSTANT : MORPH}
+                          transition={
+                            ctx.reduce || ctx.instant ? INSTANT : MORPH
+                          }
                           className="text-muted-foreground"
                         >
                           <CaretDownIcon className="h-4 w-4" />
@@ -427,7 +460,9 @@ export function MorphSelectContent({ className, children }: MorphSelectContentPr
                           aria-labelledby={ctx.headerId}
                           initial="hidden"
                           animate="show"
-                          variants={ctx.reduce || ctx.instant ? undefined : LIST}
+                          variants={
+                            ctx.reduce || ctx.instant ? undefined : LIST
+                          }
                           onKeyDown={(event) => {
                             setGlide(false);
                             if (event.key === "Tab") {
@@ -486,7 +521,10 @@ export function MorphSelectItem({
   if (registrarOnly) return null;
 
   return (
-    <motion.li role="none" variants={ctx.reduce || ctx.instant ? undefined : ITEM}>
+    <motion.li
+      role="none"
+      variants={ctx.reduce || ctx.instant ? undefined : ITEM}
+    >
       <button
         type="button"
         role="option"
@@ -495,7 +533,8 @@ export function MorphSelectItem({
         tabIndex={active ? 0 : -1}
         data-listbox-id={value}
         onPointerMove={(event) => {
-          if (event.pointerType !== "touch" && !disabled && !active) setActive(value);
+          if (event.pointerType !== "touch" && !disabled && !active)
+            setActive(value);
         }}
         onClick={(event) => ctx.select(value, event.detail === 0)}
         className={cn(
@@ -512,8 +551,12 @@ export function MorphSelectItem({
             instant={!glide}
           />
         ) : null}
-        <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
-        {selected ? <CheckIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" /> : null}
+        <span className="flex min-w-0 flex-1 items-center gap-2">
+          {children}
+        </span>
+        {selected ? (
+          <CheckIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+        ) : null}
       </button>
     </motion.li>
   );

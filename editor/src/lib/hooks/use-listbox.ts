@@ -44,7 +44,9 @@ export function useListbox({
   const enabled = useMemo(() => rows.filter((row) => !row.disabled), [rows]);
   const { activeIndex, moveTo, moveActive } = useRowCursor(enabled, "");
   useOnOpen(open, () =>
-    moveTo(enabled.some((row) => row.id === selected) ? (selected ?? null) : null),
+    moveTo(
+      enabled.some((row) => row.id === selected) ? (selected ?? null) : null,
+    ),
   );
   const activeId = enabled[activeIndex]?.id;
   const typed = useRef({ text: "", at: 0 });
@@ -87,7 +89,9 @@ export function useListbox({
       const now = Date.now();
       const char = key.toLowerCase();
       const text =
-        now - typed.current.at < TYPEAHEAD_MS ? typed.current.text + char : char;
+        now - typed.current.at < TYPEAHEAD_MS
+          ? typed.current.text + char
+          : char;
       typed.current = { text, at: now };
       // A repeated single letter cycles through the options that start with it.
       const from = text.length === 1 ? activeIndex + 1 : activeIndex;

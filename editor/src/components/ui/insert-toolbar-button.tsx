@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
+import type { DropdownMenuProps } from "@radix-ui/react-dropdown-menu";
 
 import {
   CodeIcon,
@@ -18,23 +18,34 @@ import {
   RadicalIcon,
   TextSuperscriptIcon,
   ListBulletsIcon,
-} from '@phosphor-icons/react';
-import { KEYS } from 'platejs';
-import { type PlateEditor, useEditorRef } from 'platejs/react';
+} from "@phosphor-icons/react";
+import { KEYS } from "platejs";
+import { type PlateEditor, useEditorRef } from "platejs/react";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
   insertBlock,
   insertInlineElement,
-} from '@/components/editor/transforms';
+} from "@/components/editor/transforms";
 
-import { ToolbarButton, ToolbarMenuGroup } from './toolbar';
-import { CalendarIcon, CaretRightIcon, ColumnsIcon, FileCodeIcon, ImageIcon, ListIcon, MinusIcon, PlusIcon, StopCircleIcon, TableIcon } from "@phosphor-icons/react";
+import { ToolbarButton, ToolbarMenuGroup } from "./toolbar";
+import {
+  CalendarIcon,
+  CaretRightIcon,
+  ColumnsIcon,
+  FileCodeIcon,
+  ImageIcon,
+  ListIcon,
+  MinusIcon,
+  PlusIcon,
+  StopCircleIcon,
+  TableIcon,
+} from "@phosphor-icons/react";
 
 type Group = {
   group: string;
@@ -51,46 +62,46 @@ type Item = {
 
 const groups: Group[] = [
   {
-    group: 'Basic blocks',
+    group: "Basic blocks",
     items: [
       {
         icon: <ParagraphIcon />,
-        label: 'Paragraph',
+        label: "Paragraph",
         value: KEYS.p,
       },
       {
         icon: <TextHOneIcon />,
-        label: 'Heading 1',
-        value: 'h1',
+        label: "Heading 1",
+        value: "h1",
       },
       {
         icon: <TextHTwoIcon />,
-        label: 'Heading 2',
-        value: 'h2',
+        label: "Heading 2",
+        value: "h2",
       },
       {
         icon: <TextHThreeIcon />,
-        label: 'Heading 3',
-        value: 'h3',
+        label: "Heading 3",
+        value: "h3",
       },
       {
         icon: <TableIcon strokeWidth={2} />,
-        label: 'Table',
+        label: "Table",
         value: KEYS.table,
       },
       {
         icon: <FileCodeIcon strokeWidth={2} />,
-        label: 'Code',
+        label: "Code",
         value: KEYS.codeBlock,
       },
       {
         icon: <QuotesIcon />,
-        label: 'Quote',
+        label: "Quote",
         value: KEYS.blockquote,
       },
       {
         icon: <MinusIcon strokeWidth={2} />,
-        label: 'Divider',
+        label: "Divider",
         value: KEYS.hr,
       },
     ].map((item) => ({
@@ -101,26 +112,26 @@ const groups: Group[] = [
     })),
   },
   {
-    group: 'Lists',
+    group: "Lists",
     items: [
       {
         icon: <ListIcon strokeWidth={2} />,
-        label: 'Bulleted list',
+        label: "Bulleted list",
         value: KEYS.ul,
       },
       {
         icon: <ListNumbersIcon />,
-        label: 'Numbered list',
+        label: "Numbered list",
         value: KEYS.ol,
       },
       {
         icon: <StopCircleIcon strokeWidth={2} />,
-        label: 'To-do list',
+        label: "To-do list",
         value: KEYS.listTodo,
       },
       {
         icon: <CaretRightIcon strokeWidth={2} />,
-        label: 'Toggle list',
+        label: "Toggle list",
         value: KEYS.toggle,
       },
     ].map((item) => ({
@@ -131,16 +142,16 @@ const groups: Group[] = [
     })),
   },
   {
-    group: 'Media',
+    group: "Media",
     items: [
       {
         icon: <ImageIcon strokeWidth={2} />,
-        label: 'Image',
+        label: "Image",
         value: KEYS.img,
       },
       {
         icon: <FilmSlateIcon />,
-        label: 'Embed',
+        label: "Embed",
         value: KEYS.mediaEmbed,
       },
     ].map((item) => ({
@@ -151,32 +162,32 @@ const groups: Group[] = [
     })),
   },
   {
-    group: 'Advanced blocks',
+    group: "Advanced blocks",
     items: [
       {
         icon: <ListBulletsIcon />,
-        label: 'Table of contents',
+        label: "Table of contents",
         value: KEYS.toc,
       },
       {
         icon: <ColumnsIcon strokeWidth={2} />,
-        label: '3 columns',
-        value: 'action_three_columns',
+        label: "3 columns",
+        value: "action_three_columns",
       },
       {
         focusEditor: false,
         icon: <RadicalIcon />,
-        label: 'Equation',
+        label: "Equation",
         value: KEYS.equation,
       },
       {
         icon: <PenIcon />,
-        label: 'Excalidraw',
+        label: "Excalidraw",
         value: KEYS.excalidraw,
       },
       {
         icon: <CodeIcon />,
-        label: 'Code Drawing',
+        label: "Code Drawing",
         value: KEYS.codeDrawing,
       },
     ].map((item) => ({
@@ -187,29 +198,29 @@ const groups: Group[] = [
     })),
   },
   {
-    group: 'Inline',
+    group: "Inline",
     items: [
       {
         icon: <LinkSimpleHorizontalIcon />,
-        label: 'Link',
+        label: "Link",
         value: KEYS.link,
       },
       {
         focusEditor: true,
         icon: <CalendarIcon strokeWidth={2} />,
-        label: 'Date',
+        label: "Date",
         value: KEYS.date,
       },
       {
         focusEditor: true,
         icon: <TextSuperscriptIcon />,
-        label: 'Footnote',
-        value: 'action_footnote',
+        label: "Footnote",
+        value: "action_footnote",
       },
       {
         focusEditor: false,
         icon: <RadicalIcon />,
-        label: 'Inline Equation',
+        label: "Inline Equation",
         value: KEYS.inlineEquation,
       },
     ].map((item) => ({

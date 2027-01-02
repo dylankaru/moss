@@ -1,33 +1,33 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
-import type { PlateElementProps, RenderNodeWrapper } from 'platejs/react';
+import type { PlateElementProps, RenderNodeWrapper } from "platejs/react";
 
-import { getDraftCommentKey } from '@platejs/comment';
-import { CommentPlugin } from '@platejs/comment/react';
-import { getBoundingClientRect } from '@platejs/floating';
-import { getTransientSuggestionKey } from '@platejs/suggestion';
-import { SuggestionPlugin } from '@platejs/suggestion/react';
+import { getDraftCommentKey } from "@platejs/comment";
+import { CommentPlugin } from "@platejs/comment/react";
+import { getBoundingClientRect } from "@platejs/floating";
+import { getTransientSuggestionKey } from "@platejs/suggestion";
+import { SuggestionPlugin } from "@platejs/suggestion/react";
 
-import { ChatTextIcon, ChatsIcon, PencilLineIcon } from '@phosphor-icons/react';
-import { type AnyPluginConfig, type NodeEntry, PathApi } from 'platejs';
-import { useEditorRef, usePluginOption } from 'platejs/react';
+import { ChatTextIcon, ChatsIcon, PencilLineIcon } from "@phosphor-icons/react";
+import { type AnyPluginConfig, type NodeEntry, PathApi } from "platejs";
+import { useEditorRef, usePluginOption } from "platejs/react";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
-import { commentPlugin } from '@/components/editor/plugins/comment-kit';
-import type { TDiscussion } from '@/components/editor/plugins/discussion-kit';
-import { useBlockDiscussionItems } from '@/lib/block-discussion-index';
-import { suggestionPlugin } from '@/components/editor/plugins/suggestion-kit';
+} from "@/components/ui/popover";
+import { commentPlugin } from "@/components/editor/plugins/comment-kit";
+import type { TDiscussion } from "@/components/editor/plugins/discussion-kit";
+import { useBlockDiscussionItems } from "@/lib/block-discussion-index";
+import { suggestionPlugin } from "@/components/editor/plugins/suggestion-kit";
 
-import { BlockSuggestionCard, isResolvedSuggestion } from './block-suggestion';
-import { Comment, CommentCreateForm } from './comment';
+import { BlockSuggestionCard, isResolvedSuggestion } from "./block-suggestion";
+import { Comment, CommentCreateForm } from "./comment";
 
 export const BlockDiscussion: RenderNodeWrapper<AnyPluginConfig> =
   (_props) => (props) => <BlockCommentContent {...props} />;
@@ -55,13 +55,13 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
   const discussionsCount = resolvedDiscussions.length;
   const totalCount = suggestionsCount + discussionsCount;
 
-  const activeSuggestionId = usePluginOption(suggestionPlugin, 'activeId');
+  const activeSuggestionId = usePluginOption(suggestionPlugin, "activeId");
   const activeSuggestion =
     activeSuggestionId &&
     resolvedSuggestions.find((s) => s.suggestionId === activeSuggestionId);
 
-  const commentingBlock = usePluginOption(commentPlugin, 'commentingBlock');
-  const activeCommentId = usePluginOption(commentPlugin, 'activeId');
+  const commentingBlock = usePluginOption(commentPlugin, "commentingBlock");
+  const activeCommentId = usePluginOption(commentPlugin, "activeId");
   const isCommenting = activeCommentId === getDraftCommentKey();
   const activeDiscussion =
     activeCommentId &&
@@ -95,7 +95,7 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
       activeNode = suggestionNodes.find(
         ([node]) =>
           editor.getApi(SuggestionPlugin).suggestion.nodeId(node) ===
-          activeSuggestion.suggestionId
+          activeSuggestion.suggestionId,
       );
     }
 
@@ -118,7 +118,7 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
       }
       activeNode = commentNodes.find(
         ([node]) =>
-          editor.getApi(commentPlugin).comment.nodeId(node) === activeCommentId
+          editor.getApi(commentPlugin).comment.nodeId(node) === activeCommentId,
       );
     }
 
@@ -140,7 +140,7 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
           if (!_open_ && isCommenting && draftCommentNode) {
             editor.tf.unsetNodes(getDraftCommentKey(), {
               at: [],
-              mode: 'lowest',
+              mode: "lowest",
               match: (n) => n[getDraftCommentKey()],
             });
           }
@@ -166,7 +166,7 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
           onOpenAutoFocus={(e) => e.preventDefault()}
           align="center"
           side="bottom"
-          updatePositionStrategy={isCommenting ? 'always' : 'optimized'}
+          updatePositionStrategy={isCommenting ? "always" : "optimized"}
         >
           {isCommenting ? (
             <CommentCreateForm className="p-4" focusOnMount />
@@ -185,7 +185,7 @@ const BlockCommentContent = ({ children, element }: PlateElementProps) => {
                   discussion={item}
                   isLast={index === sortedMergedData.length - 1}
                 />
-              )
+              ),
             )
           ) : (
             <>

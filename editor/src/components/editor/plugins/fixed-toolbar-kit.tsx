@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { createPlatePlugin } from 'platejs/react';
+import { useEffect } from "react";
+import { createPlatePlugin } from "platejs/react";
 
 const DisableContextMenu = () => {
   useEffect(() => {
@@ -9,8 +9,9 @@ const DisableContextMenu = () => {
       e.preventDefault();
     };
 
-    window.addEventListener('contextmenu', handleContextMenu, true); // right-click
-    return () => window.removeEventListener('contextmenu', handleContextMenu, true);
+    window.addEventListener("contextmenu", handleContextMenu, true); // right-click
+    return () =>
+      window.removeEventListener("contextmenu", handleContextMenu, true);
   }, []);
 
   return null;
@@ -18,9 +19,9 @@ const DisableContextMenu = () => {
 
 export const FixedToolbarKit = [
   createPlatePlugin({
-    key: 'fixed-toolbar',
+    key: "fixed-toolbar",
     render: {
-      beforeEditable: () => <DisableContextMenu />
+      beforeEditable: () => <DisableContextMenu />,
     },
   }),
 ];

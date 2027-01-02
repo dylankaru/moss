@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import type { ExtendConfig, Path } from 'platejs';
+import type { ExtendConfig, Path } from "platejs";
 
 import {
   type BaseCommentConfig,
   BaseCommentPlugin,
   getDraftCommentKey,
-} from '@platejs/comment';
-import { toTPlatePlugin } from 'platejs/react';
+} from "@platejs/comment";
+import { toTPlatePlugin } from "platejs/react";
 
-import { CommentLeaf } from '@/components/ui/comment-node';
-import { getDiscussionClickTarget } from './discussion-kit';
+import { CommentLeaf } from "@/components/ui/comment-node";
+import { getDiscussionClickTarget } from "./discussion-kit";
 
 type CommentConfig = ExtendConfig<
   BaseCommentConfig,
@@ -30,15 +30,15 @@ export const commentPlugin = toTPlatePlugin<CommentConfig>(BaseCommentPlugin, {
       });
 
       if (!activeTarget) {
-        setOption('activeId', null);
+        setOption("activeId", null);
         return;
       }
 
       const commentEntry = api.comment?.node();
 
       setOption(
-        'activeId',
-        commentEntry ? (api.comment?.nodeId(commentEntry[0]) ?? null) : null
+        "activeId",
+        commentEntry ? (api.comment?.nodeId(commentEntry[0]) ?? null) : null,
       );
     },
   },
@@ -66,15 +66,15 @@ export const commentPlugin = toTPlatePlugin<CommentConfig>(BaseCommentPlugin, {
         setDraft();
 
         editor.tf.collapse();
-        setOption('activeId', getDraftCommentKey());
-        setOption('commentingBlock', commentingBlock);
+        setOption("activeId", getDraftCommentKey());
+        setOption("commentingBlock", commentingBlock);
       },
-    })
+    }),
   )
   .configure({
     node: { component: CommentLeaf },
     shortcuts: {
-      setDraft: { keys: 'mod+shift+m' },
+      setDraft: { keys: "mod+shift+m" },
     },
   });
 

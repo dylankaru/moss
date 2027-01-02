@@ -76,13 +76,15 @@ export function getAudioContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
     const Ctor =
       window.AudioContext ??
-      (window as unknown as { webkitAudioContext?: AudioContextCtor }).webkitAudioContext;
+      (window as unknown as { webkitAudioContext?: AudioContextCtor })
+        .webkitAudioContext;
     if (!Ctor) return null;
     context = new Ctor();
   }
   // Browsers may refuse outside a user gesture. Players call this from
   // pointer and key handlers first, so a later call finds it running.
-  if (context.state === "suspended") void context.resume().catch(() => undefined);
+  if (context.state === "suspended")
+    void context.resume().catch(() => undefined);
   return context;
 }
 
@@ -103,7 +105,11 @@ const gains = new WeakMap<BaseAudioContext, Map<string, GainNode>>();
  * Players keep their mix this way without rebuilding nodes on every play, and
  * a context closed and recreated gets fresh ones.
  */
-export function playerGain(ctx: AudioContext, key: string, level: number): GainNode {
+export function playerGain(
+  ctx: AudioContext,
+  key: string,
+  level: number,
+): GainNode {
   let byKey = gains.get(ctx);
   if (!byKey) {
     byKey = new Map();
