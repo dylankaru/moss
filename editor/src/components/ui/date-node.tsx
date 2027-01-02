@@ -25,6 +25,8 @@ export function DateElement(props: PlateElementProps<TDateElement>) {
   const { editor, element } = props;
   const readOnly = useReadOnly();
 
+  const range = element.range as "from" | "to" | undefined;
+
   const trigger = (
     <span
       className={cn(
@@ -34,6 +36,8 @@ export function DateElement(props: PlateElementProps<TDateElement>) {
       contentEditable={false}
       draggable
     >
+      {range === "from" && "From "}
+      {range === "to" && "To "}
       {element.date || element.rawDate ? (
         getDateDisplayLabel(element)
       ) : (
@@ -45,7 +49,7 @@ export function DateElement(props: PlateElementProps<TDateElement>) {
   return (
     <PlateElement
       {...props}
-      className="inline-block"
+      className="inline-block pl-[2px] pr-[4px]"
       attributes={{
         ...props.attributes,
         contentEditable: false,
@@ -68,7 +72,7 @@ export function DateElement(props: PlateElementProps<TDateElement>) {
                 );
               }}
               mode="single"
-              initialFocus
+              autoFocus
             />
           </PopoverContent>
         </Popover>

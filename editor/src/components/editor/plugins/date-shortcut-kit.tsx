@@ -17,27 +17,22 @@ const OFFSETS: Record<string, number> = {
   tmr: 1,
   tomorrow: 1,
   dat: 2,
-  dayaftertmr: 2,
-  dayaftertomorrow: 2,
-  nw: 7,
-  nextweek: 7,
-  wan: 14,
-  weekafternext: 14
 };
 
-const HINTS = ['today', 'tmr', 'fri', 'thu', 'ddmmyy', 'dat'];
+const HINTS = ['today', 'tmr', 'fri', 'fri-mon', 'ddmmyy', 'dat'];
 
-function turnInputIntoDate(word: string): Date | null {
-  const date = new Date();
+function turnInputIntoDate(word: string, from = new Date()): Date | null {
   const key = word.toLowerCase();
 
   if (Object.hasOwn(OFFSETS, key)) {
+    const date = new Date();
     date.setDate(date.getDate() + OFFSETS[key]);
     return date;
   }
 
   const day = DAYS.indexOf(key);
   if (day !== -1) {
+    const date = new Date(from);
     date.setDate(date.getDate() + ((day - date.getDay() + 7) % 7));
     return date;
   }
@@ -48,6 +43,22 @@ function turnInputIntoDate(word: string): Date | null {
   const [, dd, mm, yy] = match.map(Number);
   const exact = new Date(2000 + yy, mm - 1, dd);
   return exact.getDate() === dd && exact.getMonth() === mm - 1 ? exact : null;
+}
+
+const format = (date: Date) => date.toLocaleDateString('en-CA');
+
+function parseShortcut(input: string): string[] | null {
+  const [first, second, extra] = input.split('-');
+  if (extra !== undefined) return null;
+
+  const start = turnInputIntoDate(first);
+  if (!start) return null;
+  if (second === undefined) return [format(start)];
+
+  const end = turnInputIntoDate(second, start);
+  if (!end || format(end) < format(start)) return null;
+
+  return [format(start), format(end)];
 }
 
 function textBeforeCursor(editor: PlateEditor) {
@@ -77,7 +88,6 @@ function DateHint() {
     if (!atSign) setDismissed(false);
   }, [atSign]);
 
-  // esc hides it
   React.useEffect(() => {
     if (!show) return;
 
@@ -96,7 +106,7 @@ function DateHint() {
     if (!show) return;
     const timer = setInterval(
       () => setIndex((i) => (i + 1) % HINTS.length),
-      2500
+      2400
     );
     return () => {
       clearInterval(timer);
@@ -151,19 +161,38 @@ const DateShortcutPlugin = createPlatePlugin({
   transforms: {
     insertText(text, options) {
       if (text === ' ') {
-        const match = /(?:^|\s)@(\w+)$/.exec(textBeforeCursor(editor) ?? '');
-        const date = match && turnInputIntoDate(match[1]);
+        const match = /(?:^|\s)@([\w-]+)$/.exec(textBeforeCursor(editor) ?? '');
+        const dates = match && parseShortcut(match[1]);
 
-        if (match && date) {
+        if (match && dates) {
+          const [start, end] = dates;
+
           editor.tf.delete({
             distance: match[1].length + 1,
             reverse: true,
             unit: 'character',
           });
-          insertDate(editor, {
-            date: date.toLocaleDateString('en-CA'), // Plate formats YYYY-MM-DD
-            select: true,
-          });
+
+          if (!end) {
+            insertDate(editor, { date: start, select: true });
+          } else {
+            const chip = (date: string, range: 'from' | 'to') => ({
+              type: editor.getType(KEYS.date),
+              date,
+              range,
+              children: [{ text: '' }],
+            });
+
+            editor.tf.insertNodes(
+              [
+                chip(start, 'from'),
+                { text: ' ' },
+                chip(end, 'to'),
+                { text: ' ' },
+              ],
+              { select: true }
+            );
+          }
           return;
         }
       }
